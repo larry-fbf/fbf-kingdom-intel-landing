@@ -49,7 +49,7 @@ export default function WorkshopLanding(){
    <p className={styles.support}>We’ve helped business owners scale their companies. But what matters most is building a business and a life with both peace and profits.</p><InvitationButton />
   </div></section>
   <section data-section="community-proof" className={styles.proof} aria-labelledby="proof-heading"><div className={styles.container}>
-   <div className={styles.sectionHeading}><p className={styles.eyebrow}>From the Fueled By Fire community</p><h2 id="proof-heading">What other people say.</h2><p>These stories describe their broader Fueled By Fire experience, not this workshop or a promised result.</p></div>
+   <div className={styles.sectionHeading}><p className={styles.eyebrow}>From the Fueled By Fire community</p><h2 id="proof-heading">What other people say.</h2></div>
    <div className={styles.proofGrid}>{testimonials.slice(0,2).map(person=><Testimonial key={person.name} person={person} />)}</div>
   </div></section>
   <section data-section="your-host" id="your-host" className={styles.host} aria-labelledby="host-heading">
@@ -58,7 +58,7 @@ export default function WorkshopLanding(){
     <p>Your business is a mission field. How you build it matters.</p><InvitationButton />
    </div>
   </section>
-  <section data-section="conviction" className={styles.conviction}><h2>“Commit your work to the LORD, and your plans will be established.”</h2><div className={styles.divider} /><p>Proverbs 16:3</p></section>
+  <section data-section="conviction" className={styles.conviction}><h2>King's don't borrow, they distribute!</h2><div className={styles.divider} /></section>
   <section data-section="workshop-outcomes" className={styles.dark} aria-labelledby="outcomes-heading"><div className={styles.container}>
    <div className={styles.sectionHeading}><p className={styles.eyebrow}>What we’ll explore together</p><h2 id="outcomes-heading">Build your God-sized vision without making debt the plan.</h2><p>Faith-led perspective for the business you’re called to build.</p></div>
    <div className={styles.benefits}>{outcomes.map((item,i)=><article key={item.title}><span className={styles.number}>0{i+1}</span><h3>{item.title}</h3><p>{item.body}</p></article>)}</div><div className={styles.centerAction}><InvitationButton /></div>

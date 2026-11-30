@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {beforeDisclaimerRemoval} from './workshop-disclaimer-preservation.ts';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 export const artworkBase='be36ed861ef388c6f4f5729b5685edcae3f6acde';
@@ -8,6 +9,7 @@ export const artworkHashes:Record<string,string>={
  'public/images/og-share.jpg':'11b313de2b9af103545a546b0d7fd1dd3c421eda4e1889f00c1fa1ef977653f9',
 };
 export function beforeArtwork(path:string,bytes:Buffer):Buffer {
+ bytes=beforeDisclaimerRemoval(path,bytes);
  if(path==='app/dashboard/page.tsx'){
   // Reverse only the approved event-name alignment; the original full-page hash remains enforced.
   bytes=Buffer.from(bytes.toString().replace('<p className="join-label" style={{ textAlign: "center" }}>The Ultimate Life &amp; Business Reset</p>','<p className="join-label">The Ultimate Life &amp; Business Reset</p>'));

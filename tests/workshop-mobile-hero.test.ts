@@ -8,7 +8,7 @@ test('mobile hero retains the approved invitation and contextual proof without r
  assert.ok(!source.includes('styles.logoBar'));
  assert.ok(!source.includes('More voices from the broader FBF community.'));
  assert.ok(source.includes('A God-sized vision shouldn’t feel out of reach because of debt.'));
- assert.ok(source.includes('These stories describe their broader Fueled By Fire experience, not this workshop or a promised result.'));
+ assert.ok(!source.includes('These stories describe their broader Fueled By Fire experience, not this workshop or a promised result.'));
  assert.equal((source.match(/context:/g)||[]).length,4);
  assert.ok(source.includes('/images/kingdom-intel-network-hero.jpg'));
 });
