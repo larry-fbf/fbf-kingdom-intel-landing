@@ -4,6 +4,12 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import sharp from 'sharp';
 import {artworkBase,artworkHashes,beforeArtwork} from './masterclass-artwork-preservation.ts';
+test('centering changes only the event-name eyebrow on the reviewed dashboard',()=>{
+ const page=readFileSync('app/dashboard/page.tsx','utf8');
+ const centered='<p className="join-label" style={{ textAlign: "center" }}>The Ultimate Life &amp; Business Reset</p>';
+ assert.equal(page.split(centered).length-1,1);
+ assert.equal(page.replace(centered,'<p className="join-label">The Ultimate Life &amp; Business Reset</p>'),execFileSync('git',['show','24af638401dffabfca9d3d9308ba32b21f2cb3bd:app/dashboard/page.tsx']).toString());
+});
 test('artwork preserves every existing non-test file except two approved JPEGs and exact image-fit rule',()=>{
  for(const path of execFileSync('git',['ls-tree','-r','--name-only',artworkBase]).toString().trim().split('\n').filter(p=>!p.startsWith('tests/'))){
  assert.ok(beforeArtwork(path,readFileSync(path)).equals(execFileSync('git',['show',`${artworkBase}:${path}`],{maxBuffer:64*1024*1024})),path);

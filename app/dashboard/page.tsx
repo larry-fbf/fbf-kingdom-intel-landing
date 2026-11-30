@@ -773,7 +773,7 @@ export default async function DashboardPage() {
 
       <section className="dashboard-top">
         <div className="dashboard-wrap">
-          <p className="join-label">The Ultimate Life &amp; Business Reset</p>
+          <p className="join-label" style={{ textAlign: "center" }}>The Ultimate Life &amp; Business Reset</p>
           <h1 className="dashboard-title">Event Dashboard</h1>
           <div className="schedule-row" aria-label="Event schedule">
             <a className="schedule-pill" href={googleCalendarUrl()} target="_blank" rel="noopener noreferrer" aria-label="Add the masterclass to Google Calendar (opens in a new tab)">

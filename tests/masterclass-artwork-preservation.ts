@@ -9,6 +9,8 @@ export const artworkHashes:Record<string,string>={
 };
 export function beforeArtwork(path:string,bytes:Buffer):Buffer {
  if(path==='app/dashboard/page.tsx'){
+  // Reverse only the approved event-name alignment; the original full-page hash remains enforced.
+  bytes=Buffer.from(bytes.toString().replace('<p className="join-label" style={{ textAlign: "center" }}>The Ultimate Life &amp; Business Reset</p>','<p className="join-label">The Ultimate Life &amp; Business Reset</p>'));
   // Historical guards can call beforeReset twice; accept only the pinned pre-reset output.
   if(createHash('sha256').update(bytes).digest('hex')==='0e7af6ab861843363daa0f83ab06917878664685d1bd30a145c206d5cb2a9b97')return bytes;
   assert.equal(createHash('sha256').update(bytes).digest('hex'),'8289e66ba066fb52556be3be24401b38822417a25ab5bc27a8bfab037f3c5053','exact image-fit-only dashboard edit');
