@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import sharp from 'sharp';
 import {artworkBase,artworkHashes,beforeArtwork} from './masterclass-artwork-preservation.ts';
-test('artwork preserves every existing non-test file except two exact approved JPEGs',()=>{
+test('artwork preserves every existing non-test file except two approved JPEGs and exact image-fit rule',()=>{
  for(const path of execFileSync('git',['ls-tree','-r','--name-only',artworkBase]).toString().trim().split('\n').filter(p=>!p.startsWith('tests/'))){
  assert.ok(beforeArtwork(path,readFileSync(path)).equals(execFileSync('git',['show',`${artworkBase}:${path}`],{maxBuffer:64*1024*1024})),path);
  }

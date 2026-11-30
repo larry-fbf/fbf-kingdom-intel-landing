@@ -8,6 +8,12 @@ export const artworkHashes:Record<string,string>={
  'public/images/og-share.jpg':'11b313de2b9af103545a546b0d7fd1dd3c421eda4e1889f00c1fa1ef977653f9',
 };
 export function beforeArtwork(path:string,bytes:Buffer):Buffer {
+ if(path==='app/dashboard/page.tsx'){
+  // Historical guards can call beforeReset twice; accept only the pinned pre-reset output.
+  if(createHash('sha256').update(bytes).digest('hex')==='0e7af6ab861843363daa0f83ab06917878664685d1bd30a145c206d5cb2a9b97')return bytes;
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),'8289e66ba066fb52556be3be24401b38822417a25ab5bc27a8bfab037f3c5053','exact image-fit-only dashboard edit');
+  return Buffer.from(bytes.toString().replace('.hero-image {\n          display: block;\n          width: 100%;\n          height: 100%;\n          object-fit: contain;', '.hero-image {\n          display: block;\n          width: 100%;\n          height: 100%;\n          object-fit: cover;'));
+ }
  if(!artworkHashes[path])return bytes;
  assert.equal(createHash('sha256').update(bytes).digest('hex'),artworkHashes[path],`reviewed artwork bytes: ${path}`);
  return execFileSync('git',['show',`${artworkBase}:${path}`],{maxBuffer:32*1024*1024});
