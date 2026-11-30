@@ -45,6 +45,6 @@ test('full application, assets and configuration scope remains exact',()=>{
 test('mobile banner and registration modal have no stale event year or month',()=>{
  const page=readFileSync('app/page.tsx','utf8');
  assert.ok(page.includes('Free Event &middot; <EventTime variant="shortDates" />'));
- assert.ok(page.includes('biggest choice you make in 2027.'));
+ assert.ok(page.includes('Free three-day live masterclass · <EventTime variant="dates" />'));
  assert.doesNotMatch(page,/Nov(?:ember)? 10/);
 });

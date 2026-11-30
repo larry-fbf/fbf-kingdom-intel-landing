@@ -4,16 +4,16 @@ import MicrosoftClarity from "./components/MicrosoftClarity";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.kingdomintel.com"),
-  title: "Kingdom Intelligence Masterclass | Fueled By Fire",
+  title: "The Ultimate Life & Business Reset | Kingdom Intelligence",
   description:
-    "Free 3-day live online event for faith-driven business owners. January 5-7, 2027. Learn the Kingdom Intelligence Framework to scale your company God's way.",
+    "Free 3-day live online event for faith-driven business owners. January 5-7, 2027. Change your habits and you’ll change your world!",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Kingdom Intelligence Masterclass | Fueled By Fire",
+    title: "The Ultimate Life & Business Reset | Kingdom Intelligence",
     description:
-      "Free 3-day live event January 5-7, 2027. Learn how to scale your business with Spirit-led strategy, operational efficiency, and predictable cash flow in the AI era.",
+      "Free 3-day live event January 5-7, 2027. Build a profitable business without sacrificing your peace, family, or purpose.",
     url: "/",
     siteName: "Kingdom Intel",
     images: [
@@ -21,14 +21,14 @@ export const metadata: Metadata = {
         url: "/images/og-share.jpg",
         width: 1080,
         height: 1080,
-        alt: "Kingdom Intelligence Masterclass",
+        alt: "The Ultimate Life & Business Reset",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kingdom Intelligence Masterclass | Fueled By Fire",
+    title: "The Ultimate Life & Business Reset | Kingdom Intelligence",
     description:
       "Free 3-day live event January 5-7, 2027. Learn how to scale your business God's way.",
     images: ["/images/og-share.jpg"],
@@ -130,6 +130,10 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ── HERO BASE STYLES ── */
+.reset-heading { width: 100%; max-width: 620px; margin-bottom: 24px; }
+.reset-brand { color: #BB945A; font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 18px; }
+.reset-title { font-family: 'Anton', sans-serif; font-size: clamp(38px, 4.5vw, 68px); font-weight: 400; line-height: 1.12; color: #fff; text-wrap: balance; }
+.reset-tagline { color: #E8D080; font-size: clamp(17px, 1.6vw, 22px); line-height: 1.4; font-weight: 600; margin-top: 20px; }
 .hero-section {
   display: flex;
   flex-direction: column;

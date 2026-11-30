@@ -1,8 +1,8 @@
 // Regular masterclass only. January dates are CST (UTC-06), after DST ends.
 export const dashboardUrl = 'https://www.kingdomintel.com/dashboard';
-export const description = `Welcome to the 3-Day Kingdom Intelligence Masterclass
+export const description = `Welcome to The Ultimate Life & Business Reset
 
-I am so excited to see you registered for our 3 day Kingdom Intel Masterclass!!
+I am so excited to see you registered for The Ultimate Life & Business Reset!!
 
 This 3-day event will happen LIVE by Zoom. Accepting this invite will add our free event to your Google calendar so you can make sure you don't miss anything!\u0020
 
@@ -29,7 +29,7 @@ A: Check your junk or spam mail. Or try again at kingdomintel.com/workbook
 Q: How can I learn more about Fueled by Fire?
 A: Go to www.fbfmastery.com`;
 const series = {
-  title: 'Kingdom Intelligence Masterclass',
+  title: 'The Ultimate Life & Business Reset',
   start: '20270105T180000Z',
   end: '20270105T190000Z',
   uid: 'kingdom-intelligence-20270105-series@kingdomintel.com',

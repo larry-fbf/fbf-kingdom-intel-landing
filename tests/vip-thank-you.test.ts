@@ -22,7 +22,7 @@ function load(path: string): any {
 const render = () => require('react-dom/server').renderToStaticMarkup(require('react').createElement(load('app/vip/thank-you/page.tsx').default));
 test('VIP next steps render before the optional regular-masterclass invitation', () => {
   const html = render();
-  const labels = ['Get ready for your VIP Business Mastermind.', 'Your VIP experience includes', 'Watch your inbox.', 'Prepare your question.', 'Join us with your camera on.', 'Share the masterclass with a friend.'];
+  const labels = ['Get ready for your VIP Business Mastermind.', 'Your VIP experience includes', 'Watch your inbox.', 'Prepare your question.', 'Join us with your camera on.', 'Share The Ultimate Life &amp; Business Reset with a friend.'];
   let previous = -1;
   for (const label of labels) {
     const index = html.indexOf(label);

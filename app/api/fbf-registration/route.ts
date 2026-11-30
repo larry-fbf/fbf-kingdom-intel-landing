@@ -150,7 +150,7 @@ export async function GET(req: NextRequest) {
   if (req.nextUrl.searchParams.has('error')) return htmlResponse('<h1>Confirmation unavailable</h1><p>We could not confirm registration. Please check your email or contact support before submitting again. Do not submit again until your registration status is confirmed.</p>', 503);
   if (req.nextUrl.searchParams.get('complete') === '1') return complete(req);
   return NextResponse.json({
-    eventName: 'Kingdom Intelligence Masterclass',
+    eventName: 'The Ultimate Life & Business Reset',
     start: EVENT_STARTS.regular[0],
     end: EVENT_STARTS.regular[EVENT_STARTS.regular.length - 1],
     registrationUrl: ENDPOINT,

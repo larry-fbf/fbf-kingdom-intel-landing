@@ -99,7 +99,7 @@ const requiredThankYouMarkers = [
   "1194072208",
   "KIM Final Registration Welcome",
   "A message from Staci",
-  "Share the masterclass with a friend.",
+  "Share The Ultimate Life &amp; Business Reset with a friend.",
   "Masterclass share link",
   "data-copy-share-link",
 ];
@@ -144,7 +144,7 @@ const requiredDashboardShareMarkers = [
   "Share the masterclass",
   "Copy Blurb",
   "https://www.kingdomintel.com/",
-  "Larry and Staci Wallace are hosting the free Kingdom Intelligence Masterclass",
+  "Larry and Staci Wallace are hosting The Ultimate Life & Business Reset",
 ];
 
 const missingDashboardMarkers = requiredDashboardMarkers.filter((marker) => !dashboardPage.includes(marker));

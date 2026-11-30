@@ -15,9 +15,9 @@ import { getRegistrationConfirmationSecret, REGISTRATION_CONFIRMATION_COOKIE, ve
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Event Dashboard | Kingdom Intelligence Masterclass",
+  title: "Event Dashboard | The Ultimate Life & Business Reset",
   description:
-    "Access the live Zoom room, workbook, VIP upgrade, and replay updates for the Kingdom Intelligence Masterclass.",
+    "Access the live Zoom room, workbook, VIP upgrade, and replay updates for The Ultimate Life & Business Reset.",
   alternates: {
     canonical: "https://www.kingdomintel.com/dashboard",
   },
@@ -773,6 +773,7 @@ export default async function DashboardPage() {
 
       <section className="dashboard-top">
         <div className="dashboard-wrap">
+          <p className="join-label">The Ultimate Life &amp; Business Reset</p>
           <h1 className="dashboard-title">Event Dashboard</h1>
           <div className="schedule-row" aria-label="Event schedule">
             <a className="schedule-pill" href={googleCalendarUrl()} target="_blank" rel="noopener noreferrer" aria-label="Add the masterclass to Google Calendar (opens in a new tab)">
@@ -788,7 +789,7 @@ export default async function DashboardPage() {
             <div className="main-feature">
               <TrackedClarityLink
                 className="hero-image-card"
-                aria-label="Kingdom Intelligence Masterclass"
+                aria-label="The Ultimate Life & Business Reset"
                 eventName="kim_dashboard_registration_image_click"
                 eventTags={{ destination: "registration" }}
                 href={REGISTRATION_URL}
@@ -798,7 +799,7 @@ export default async function DashboardPage() {
                 <img
                   className="hero-image"
                   src="/images/kingdom-intel-dashboard-header.jpg"
-                  alt="Kingdom Intelligence Masterclass"
+                  alt="The Ultimate Life & Business Reset"
                 />
               </TrackedClarityLink>
             </div>

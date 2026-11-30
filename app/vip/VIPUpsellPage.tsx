@@ -6,9 +6,9 @@ const PAYMENT_LINK = "https://buy.stripe.com/8x2dRabIR7JA3qQ88t5kk0i";
 
 const bonuses = [
   {
-    title: "Lifetime access to the Kingdom Intelligence Masterclass replays",
+    title: "Lifetime access to The Ultimate Life & Business Reset replays",
     body:
-      "Get lifetime access to the Kingdom Intelligence Masterclass replays inside the FBF Vault so you can revisit the training and keep implementing after the live event.",
+      "Get lifetime access to The Ultimate Life & Business Reset replays inside the FBF Vault so you can revisit the training and keep implementing after the live event.",
     image: "/images/vip-mastermind-og.jpg",
   },
   {
@@ -151,7 +151,7 @@ export default function VIPUpsellPage({ context = "vip" }: VIPUpsellPageProps) {
               <span>one-on-one coaching!</span>
             </p>
             <CTAButton />
-            <p className={styles.microcopy}>Includes lifetime access to the Kingdom Intelligence Masterclass replays.</p>
+            <p className={styles.microcopy}>Includes lifetime access to The Ultimate Life & Business Reset replays.</p>
           </div>
         </div>
       </section>
@@ -276,7 +276,7 @@ export default function VIPUpsellPage({ context = "vip" }: VIPUpsellPageProps) {
           <h2>Upgrade to VIP for $97.</h2>
           <p>
             Join the VIP rooms on <EventTime event="vip" /> on Zoom, bring your real questions, and get
-            lifetime access to the Kingdom Intelligence Masterclass replays so you can keep moving after the live
+            lifetime access to The Ultimate Life & Business Reset replays so you can keep moving after the live
             event.
           </p>
           <CTAButton />

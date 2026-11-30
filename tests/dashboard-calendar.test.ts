@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import test from 'node:test';
 
-const expectedDescription = `Welcome to the 3-Day Kingdom Intelligence Masterclass
+const expectedDescription = `Welcome to The Ultimate Life & Business Reset
 
-I am so excited to see you registered for our 3 day Kingdom Intel Masterclass!!
+I am so excited to see you registered for The Ultimate Life & Business Reset!!
 
 This 3-day event will happen LIVE by Zoom. Accepting this invite will add our free event to your Google calendar so you can make sure you don't miss anything!\u0020
 
@@ -94,7 +94,7 @@ test('Google URL carries the recurring series with Chicago timezone', async () =
   assert.ok(existsSync(moduleUrl), 'calendar module must exist');
   const { googleCalendarUrl } = await import(moduleUrl.href);
   {
-    const session = { start: '20270105T180000Z', end: '20270105T190000Z', title: 'Kingdom Intelligence Masterclass' };
+    const session = { start: '20270105T180000Z', end: '20270105T190000Z', title: 'The Ultimate Life & Business Reset' };
     const url = new URL(googleCalendarUrl());
     assert.equal(url.origin + url.pathname, 'https://calendar.google.com/calendar/r/eventedit');
     assert.equal(url.searchParams.get('action'), 'TEMPLATE');

@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import VIPUpsellPage from "./VIPUpsellPage";
 
 export const metadata: Metadata = {
-  title: "VIP Upgrade | Kingdom Intelligence Masterclass",
+  title: "VIP Upgrade | The Ultimate Life & Business Reset",
   description:
-    "Upgrade to VIP for the January 6th and 7th VIP rooms and FBF Vault recordings for the Kingdom Intelligence Masterclass.",
+    "Upgrade to VIP for the January 6th and 7th VIP rooms and FBF Vault recordings for The Ultimate Life & Business Reset.",
   alternates: {
     canonical: "https://www.kingdomintel.com/vip",
   },
   openGraph: {
-    title: "VIP Mastermind | Kingdom Intelligence Masterclass",
+    title: "VIP Mastermind | The Ultimate Life & Business Reset",
     description:
-      "Exclusive VIP access with Larry and Staci Wallace for the Kingdom Intelligence Masterclass.",
+      "Exclusive VIP access with Larry and Staci Wallace for The Ultimate Life & Business Reset.",
     url: "https://www.kingdomintel.com/vip",
     type: "website",
     images: [
@@ -25,9 +25,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "VIP Mastermind | Kingdom Intelligence Masterclass",
+    title: "VIP Mastermind | The Ultimate Life & Business Reset",
     description:
-      "Exclusive VIP access with Larry and Staci Wallace for the Kingdom Intelligence Masterclass.",
+      "Exclusive VIP access with Larry and Staci Wallace for The Ultimate Life & Business Reset.",
     images: ["https://www.kingdomintel.com/images/vip-mastermind-og.jpg"],
   },
 };
