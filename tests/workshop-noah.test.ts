@@ -8,7 +8,8 @@ test('approved Noah invitation conceals the answer and preserves the event',()=>
  assert.ok(metadata.includes('A God-sized vision shouldn’t feel out of reach because of debt.'));
  assert.doesNotMatch(landing+metadata,/wise counsel|trusted relationships|building relationships|Build with counsel|Not in isolation|OPW|Other People’s Wisdom|—/i);
  assert.match(landing,/Your business is a mission field. How you build it matters./);
- assert.match(landing,/Commit your work to the LORD, and your plans will be established./);
+ assert.ok(landing.includes("<h2>King's don't borrow, they distribute!</h2>"));
+ assert.doesNotMatch(landing,/Commit your work to the LORD|Proverbs 16:3/);
  const css=readFileSync('app/workshop/build-without-borrowing.module.css','utf8');
  assert.ok(css.includes('.conviction { padding:64px 20px; background:linear-gradient(115deg,#350606 0%,#6b0808 100%);'));
  assert.ok(!css.includes('.dark .button,'));
