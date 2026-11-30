@@ -220,6 +220,12 @@ a { color: inherit; text-decoration: none; }
   section { padding-top: 56px !important; padding-bottom: 56px !important; padding-left: 0 !important; padding-right: 0 !important; }
   section > div { padding-left: 20px !important; padding-right: 20px !important; }
 
+  /* Homepage: remove stacked bottom space and the already-empty event-bar gap. */
+  .hero-section { padding-bottom: 0 !important; }
+  .hero-text-col { padding-bottom: 32px; }
+  .hero-event-bar { margin-top: 0; padding-top: 0; border-top: 0; }
+  .vsl-mobile-override { padding-top: 32px !important; }
+
   /* ── EVENT DETAILS ── */
   .event-details-row { flex-direction: column !important; gap: 20px !important; align-items: center !important; }
 
