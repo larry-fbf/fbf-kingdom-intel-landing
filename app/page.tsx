@@ -103,10 +103,10 @@ function RegisterModal({ onClose }: { onClose: () => void }) {
             <div style={{ textAlign: "center", marginBottom: "28px" }}>
               <Image src="/images/fbf-logo-black.png" alt="FBF" width={41} height={36} sizes="41px" style={{ height: "36px", width: "auto", marginBottom: "20px", display: "inline-block" }} />
               <h2 style={{ fontSize: "clamp(20px, 3vw, 26px)", fontWeight: 900, color: "#111", lineHeight: 1.2, marginBottom: "8px" }}>
-                Join the FREE Kingdom Intelligence<br />Masterclass · <EventTime variant="dates" />
+                The Ultimate Life &amp; Business Reset
               </h2>
               <p style={{ fontSize: "14px", color: "#CC0000", fontFamily: "'Work Sans', sans-serif", fontWeight: 600 }}>
-                Your decision to join has the potential to be the biggest choice you make in 2027.
+                Free three-day live masterclass · <EventTime variant="dates" />
               </p>
             </div>
 
@@ -249,22 +249,10 @@ function Hero({ onOpen }: { onOpen: () => void }) {
         <div className="hero-text-col">
 
           {/* Headline */}
-          <div style={{ marginBottom: "28px" }}>
-            <div style={{
-              fontSize: "clamp(72px, 10.5vw, 148px)", fontWeight: 400, color: "#FFFFFF",
-              lineHeight: 0.88, textTransform: "uppercase" as const, letterSpacing: "0.01em",
-              fontFamily: "'Anton', sans-serif",
-            }}>KINGDOM</div>
-            <div style={{
-              fontSize: "clamp(48px, 6.8vw, 100px)", fontWeight: 400, color: "#BB945A",
-              lineHeight: 0.92, textTransform: "uppercase" as const, letterSpacing: "0.08em",
-              fontFamily: "'Bebas Neue', sans-serif",
-            }}>INTELLIGENCE</div>
-            <div style={{
-              fontSize: "clamp(16px, 2vw, 28px)", fontWeight: 400, color: "rgba(255,255,255,0.75)",
-              lineHeight: 1.2, textTransform: "uppercase" as const, letterSpacing: "0.4em",
-              fontFamily: "'Bebas Neue', sans-serif", marginTop: "10px",
-            }}>MASTERCLASS</div>
+          <div className="reset-heading">
+            <p className="reset-brand">Kingdom Intelligence</p>
+            <h1 className="reset-title">The Ultimate Life &amp; Business Reset</h1>
+            <p className="reset-tagline">Change your habits and you’ll change your world!</p>
           </div>
 
           {/* Divider */}
@@ -275,7 +263,7 @@ function Hero({ onOpen }: { onOpen: () => void }) {
             fontSize: "clamp(14px, 1.4vw, 18px)", color: "rgba(255,255,255,0.65)",
             lineHeight: 1.7, marginBottom: "36px", fontFamily: "'Work Sans', sans-serif", maxWidth: "480px",
           }}>
-            For 7- and 8-figure business owners and leaders ready to grow without compromising how God has called them to lead.{" "}<span style={{ color: "#BB945A", fontWeight: 700 }}>Combine spirit-led strategy, operational excellence, and AI-powered execution to build your next stage of growth.</span>
+            A free three-day live masterclass with Larry &amp; Staci Wallace for faith-driven entrepreneurs ready to build a profitable business without sacrificing their peace, family, or purpose.
           </p>
 
           <CTAButton onOpen={onOpen} />
@@ -300,13 +288,13 @@ function EventDetails() {
     <section style={{ background: "#FFFFFF", padding: "80px 20px", borderTop: "none" }}>
       <div ref={ref} className="section-reveal" style={{ maxWidth: "860px", margin: "0 auto", textAlign: "center" }}>
         <h2 style={{ fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 900, color: "#111111", lineHeight: 1.15, marginBottom: "28px" }}>
-          We Are Entering the Most Disruptive Economic Shift in Modern History.
+          Your Next Season Starts With the Habits You Build Today.
         </h2>
         <p style={{ fontSize: "18px", color: "#444444", lineHeight: 1.85, marginBottom: "24px", maxWidth: "780px", margin: "0 auto 24px", fontFamily: "'Work Sans', sans-serif" }}>
-          AI is accelerating business at a pace the world has never seen. Yet most leaders still don&rsquo;t know how to position their companies for what&rsquo;s coming.
+          Building a business should not mean losing sight of your family, your peace, or the purpose God has given you. Take three days to step back and consider how you are living and leading.
         </p>
         <p style={{ fontSize: "18px", color: "#111111", lineHeight: 1.85, marginBottom: "32px", maxWidth: "780px", margin: "0 auto 32px", fontFamily: "'Work Sans', sans-serif", fontWeight: 600 }}>
-          That&rsquo;s why Larry and Staci Wallace created the Kingdom Intelligence Masterclass, a free three-day live event where they teach the E.C.H.O. Framework and show leaders how to scale operations, increase sales, and build profitable businesses through Spirit-led wisdom, without sacrificing what matters most.
+          Join Larry and Staci Wallace for The Ultimate Life &amp; Business Reset, a free three-day live masterclass. Through the E.C.H.O. Framework, explore Spirit-led wisdom and practical business strategy for building without sacrificing what matters most.
         </p>
         <div className="event-details-row" style={{ display: "flex", justifyContent: "center", gap: "40px", flexWrap: "wrap", marginBottom: "32px" }}>
           {[
@@ -408,7 +396,7 @@ function Invitation({ onOpen }: { onOpen: () => void }) {
             </h2>
             <div style={{ width: "48px", height: "2px", background: "#CC0000", marginBottom: "28px", borderRadius: "2px" }} />
             <p style={{ fontSize: "17px", color: "rgba(255,255,255,0.82)", lineHeight: 1.85, marginBottom: "20px", fontFamily: "'Work Sans', sans-serif" }}>
-              While AI increases speed, <span style={{ color: "#C9A55A", fontWeight: 700, fontSize: "19px" }}>Kingdom Intelligence determines dominion, authority, and long-term impact in the marketplace.</span> The leaders who will thrive are not simply adopting new tools. They are developing the Spirit-led wisdom, operational foresight, and leadership structure required to steward growth well.
+              Your daily habits shape how you live and lead. <span style={{ color: "#C9A55A", fontWeight: 700, fontSize: "19px" }}>Kingdom Intelligence begins with seeking God&rsquo;s wisdom for the life and business He has entrusted to you.</span> Growth calls for more than working harder. It calls for clear vision, wise stewardship, and leadership that protects what matters most.
             </p>
             <p style={{ fontSize: "17px", color: "rgba(255,255,255,0.82)", lineHeight: 1.85, marginBottom: "20px", fontFamily: "'Work Sans', sans-serif" }}>
               This three-day immersive experience is designed for faith-driven leaders who are ready to build highly profitable, purpose-driven companies without sacrificing their peace, family, or calling.
@@ -434,7 +422,7 @@ function Invitation({ onOpen }: { onOpen: () => void }) {
         </p>
         <div style={{ width: "60px", height: "3px", background: "rgba(255,255,255,0.4)", margin: "24px auto 16px", borderRadius: "2px" }} />
         <p style={{ fontSize: "14px", color: "rgba(255,255,255,0.8)", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase" as const, position: "relative", zIndex: 1, fontFamily: "'Work Sans', sans-serif" }}>&ndash; Staci Wallace</p>
-          <p style={{ fontSize: "17px", color: "rgba(255,255,255,0.82)", lineHeight: 1.75, maxWidth: "640px", margin: "24px auto 0", fontFamily: "'Work Sans', sans-serif", position: "relative", zIndex: 1 }}>The answer is not to shy away from AI. It is to develop the discernment to wield it with wisdom, deploy it with intention, and govern it with Kingdom Intelligence so your business grows without losing its soul.</p>
+          <p style={{ fontSize: "17px", color: "rgba(255,255,255,0.82)", lineHeight: 1.75, maxWidth: "640px", margin: "24px auto 0", fontFamily: "'Work Sans', sans-serif", position: "relative", zIndex: 1 }}>A reset is an invitation to examine your habits, return to God&rsquo;s wisdom, and build with intention so your business grows without losing its soul.</p>
       </div>
     </section>
   );
@@ -457,7 +445,7 @@ function ECHOBlueprint({ onOpen }: { onOpen: () => void }) {
         
         <h2 style={{ fontSize: "clamp(28px, 4vw, 48px)", fontWeight: 900, color: "#FFFFFF", marginBottom: "12px", textAlign: "center", lineHeight: 1.1 }}>The E.C.H.O. Framework</h2>
         <p style={{ fontSize: "16px", color: "rgba(255,255,255,0.45)", textAlign: "center", marginBottom: "56px", fontFamily: "'Work Sans', sans-serif", maxWidth: "560px", margin: "0 auto 56px" }}>
-          Learn to govern AI using our signature E.C.H.O. Framework to build a team and business that scale, operate, and grow even when you&rsquo;re not in the room.
+          Explore our signature E.C.H.O. Framework for aligning your life, leadership, and business with wise stewardship and your God-given vision.
         </p>
         <div className="echo-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "16px", marginBottom: "40px" }}>
           {echoItems.map((item, i) => (

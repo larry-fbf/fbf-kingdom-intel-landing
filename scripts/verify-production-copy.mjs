@@ -21,7 +21,7 @@ const checks = [
     file: "app/vip/VIPUpsellPage.tsx",
     mustInclude: [
       '<EventTime event="vip" />',
-      "Lifetime access to the Kingdom Intelligence Masterclass replays",
+      "Lifetime access to The Ultimate Life & Business Reset replays",
       "The S.W.E.E.T. Spot Audit",
       "VIP rooms",
     ],

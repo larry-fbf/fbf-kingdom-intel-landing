@@ -5,7 +5,7 @@ import { trackClarityEvent } from "../lib/clarity-events";
 import { useEventTime } from "../components/EventTime";
 
 function shareText(schedule: string, zone: string) {
-  return `Hey, I thought of you for this. Larry and Staci Wallace are hosting the free Kingdom Intelligence Masterclass ${schedule} (${zone}). It is for faith-driven business owners who want to scale with clarity, peace, and Kingdom impact. You can register here: https://www.kingdomintel.com/`;
+  return `Hey, I thought of you for this. Larry and Staci Wallace are hosting The Ultimate Life & Business Reset, a free three-day live masterclass, ${schedule} (${zone}). Change your habits and you’ll change your world! It is for faith-driven entrepreneurs ready to build a profitable business without sacrificing their peace, family, or purpose. You can register here: https://www.kingdomintel.com/`;
 }
 
 export default function ShareMasterclassButton() {

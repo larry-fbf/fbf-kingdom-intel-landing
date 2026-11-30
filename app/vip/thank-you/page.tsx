@@ -5,7 +5,7 @@ import styles from "./page.module.css";
 import EventTime from "../../components/EventTime";
 
 export const metadata: Metadata = {
-  title: "VIP Next Steps | Kingdom Intelligence Masterclass",
+  title: "VIP Next Steps | The Ultimate Life & Business Reset",
   description: "Get ready for your VIP Business Mastermind: January 6–7, 2027 at 7 PM Central. Watch your inbox, prepare your question, and join us live.",
 };
 

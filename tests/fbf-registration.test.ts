@@ -55,7 +55,7 @@ test('public contract uses the same live event instants and exact existing conse
   const response = await h.route.GET(new NextRequest(url));
   const body = await response.json();
   assert.deepEqual(Object.keys(body).sort(), ['eventName', 'start', 'end', 'registrationUrl', 'dashboardUrl', 'consent', 'privacyUrl', 'termsUrl'].sort());
-  assert.equal(body.eventName, 'Kingdom Intelligence Masterclass');
+  assert.equal(body.eventName, 'The Ultimate Life & Business Reset');
   assert.equal(body.start, EVENT_STARTS.regular[0]);
   assert.equal(body.end, EVENT_STARTS.regular.at(-1));
   assert.equal(body.registrationUrl, url);

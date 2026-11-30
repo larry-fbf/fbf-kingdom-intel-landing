@@ -16,9 +16,9 @@ import {
 } from "../lib/registration-confirmation";
 
 export const metadata: Metadata = {
-  title: "You Are Registered | Kingdom Intelligence Masterclass",
+  title: "You Are Registered | The Ultimate Life & Business Reset",
   description:
-    "Your seat is confirmed for the Kingdom Intelligence Masterclass. Join the FBF community and check your email for next steps.",
+    "Your seat is confirmed for The Ultimate Life & Business Reset. Join the FBF community and check your email for next steps.",
 };
 
 const COMMUNITY_URL = "https://www.facebook.com/groups/fueledbyfirecommunity/";
@@ -72,7 +72,7 @@ const sectionLabelStyle: CSSProperties = {
 const features = [
   {
     title: "Community updates",
-    body: "Stay close to announcements, reminders, and conversation around the Kingdom Intelligence Masterclass.",
+    body: "Stay close to announcements, reminders, and conversation around The Ultimate Life & Business Reset.",
   },
   {
     title: "Kingdom CEO connection",
@@ -183,7 +183,7 @@ export default async function ThankYou() {
           </div>
           <div className="thank-you-copy">
             <div className="thank-you-copy-inner">
-              <p style={{ ...sectionLabelStyle, marginBottom: "20px" }}>Welcome to the FBF community</p>
+              <p style={{ ...sectionLabelStyle, marginBottom: "20px" }}>The Ultimate Life &amp; Business Reset</p>
               <h1
                 style={{
                   fontSize: "clamp(38px, 6vw, 72px)",
