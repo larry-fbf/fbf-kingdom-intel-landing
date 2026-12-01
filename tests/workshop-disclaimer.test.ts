@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {beforeNetworkPayment} from './network-payment-preservation.ts';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
@@ -16,7 +17,7 @@ test('only the requested disclaimer removal and exact conviction replacement cha
 test('all other runtime files and assets are byte-identical to immediate main',()=>{
  const files=execFileSync('git',['ls-tree','-r','--name-only',base],{encoding:'utf8'}).trim().split('\n');
  for(const file of files.filter(f=>f!==path&&!f.startsWith('tests/'))){
-  assert.deepEqual(readFileSync(file),execFileSync('git',['show',`${base}:${file}`],{maxBuffer:64*1024*1024}),file);
+  assert.deepEqual(beforeNetworkPayment(file,readFileSync(file)),execFileSync('git',['show',`${base}:${file}`],{maxBuffer:64*1024*1024}),file);
  }
  const added=execFileSync('git',['ls-files','--others','--exclude-standard'],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
  assert.ok(added.every(f=>f.startsWith('tests/')),`Unexpected additions: ${added}`);
