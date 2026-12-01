@@ -4,8 +4,8 @@ import { createHash } from 'node:crypto';
 
 export const networkBase = '923e831273172bada15bd01db7672cf41ad0cdba';
 const approved: Record<string, string> = {
-  'app/network/page.tsx': 'af02e73780887787a19e85efbbe30a266369fc60c1dda38f5d48d3c0c1910a73',
-  'app/network/page.module.css': 'ae8346d6742edc01dba3e654ff345bf682d7001174d74bee9d763ae117077421',
+  'app/network/page.tsx': '149b1605b5823f17c1af1358c1152f7d5284e1673585877a8530d20068bb3341',
+  'app/network/page.module.css': '7887fdb27820b83f0d59964d74fd699de23e3195ddd5c45d46feb0becf39a5cd',
 };
 
 export function beforeNetworkPayment(path: string, bytes: Buffer): Buffer {

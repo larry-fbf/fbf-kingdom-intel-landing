@@ -38,9 +38,38 @@ test('Network offers native keyboard-accessible monthly and six-month billing ch
   assert.match(page, /type="radio" name="network-billing" id="network-six-month"/);
   assert.match(page, /<strong>\$197<\/strong>[\s\S]*?<span>per month<\/span>/);
   assert.match(page, /<strong>\$997<\/strong>[\s\S]*?<span>every 6 months<\/span>/);
-  assert.match(page, /Billed \$997 every 6 months\. Select this option at checkout\./);
+  assert.match(page, /Billed monthly\.<\/p>/);
+  assert.match(page, /Billed \$997 every 6 months\.<\/p>/);
+  assert.doesNotMatch(page, /Select this option at checkout/);
   assert.match(css, /:focus-visible/);
   assert.match(css, /:checked ~ \.sixMonthPrice/);
   assert.match(page, /const paymentUrl = "https:\/\/vault\.fbfmastery\.com\/checkout\/network";/);
   assert.doesNotMatch(page, /one month free|6 months paid in full/i);
+});
+
+test('billing selection uses one sliding indicator in a rectangular track with reduced motion', () => {
+  assert.match(page, /className={styles.billingTrack} aria-hidden="true"/);
+  assert.match(page, /className={styles.billingIndicator}/);
+  const billingCss = css.slice(css.indexOf('.billingSelector {'), css.indexOf('.priceRow {'));
+  assert.match(billingCss, /transition: transform 220ms ease/);
+  assert.match(billingCss, /transform: translateX\(100%\)/);
+  assert.match(billingCss, /prefers-reduced-motion: reduce/);
+  assert.doesNotMatch(billingCss, /999px/);
+  assert.doesNotMatch(page, /type="range"/);
+});
+
+test('slider follow-up preserves immediate main outside approved copy and billing styles', () => {
+  const base = 'abe7afc765ee1897e2bdef2300b7b0c2199ae0cb';
+  const source = (path: string) => execFileSync('git', ['show', `${base}:${path}`]).toString();
+  const indicator = '              <span className={styles.billingTrack} aria-hidden="true">\r\n                <span className={styles.billingIndicator} />\r\n              </span>\r\n';
+  assert.equal(page.replace(indicator, '')
+    .replace('Billed monthly.</p>', 'Billed monthly. Select this option at checkout.</p>')
+    .replace('Billed $997 every 6 months.</p>', 'Billed $997 every 6 months. Select this option at checkout.</p>'), source('app/network/page.tsx'));
+  const outsideBilling = (text: string) => text.replace(/\.billingSelector \{[\s\S]*?(?=\.priceRow \{)/, '');
+  assert.equal(outsideBilling(css), outsideBilling(source('app/network/page.module.css')));
+  const files = execFileSync('git', ['ls-tree', '-r', '--name-only', base], {encoding:'utf8'}).trim().split('\n');
+  const allowed = ['app/network/page.tsx', 'app/network/page.module.css', 'tests/network-payment.test.ts', 'tests/network-payment-preservation.ts'];
+  for (const file of files.filter(f => !allowed.includes(f))) {
+    assert.equal(readFileSync(file).toString('base64'), execFileSync('git', ['show', `${base}:${file}`], {maxBuffer:64*1024*1024}).toString('base64'), file);
+  }
 });
