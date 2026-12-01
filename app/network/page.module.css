@@ -352,7 +352,7 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+  gap: 0;
   min-width: 0;
   margin: 20px 0 0;
   padding: 0;
@@ -373,24 +373,57 @@
 }
 
 .billingOption {
+  position: relative;
+  z-index: 1;
+  grid-row: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
+  min-height: 50px;
   padding: 10px;
-  border: 1px solid rgba(17, 17, 17, 0.1);
-  border-radius: 999px;
-  background: #f1ece1;
-  color: #6d6252;
+  color: #ffffff;
   font: 800 12px/1.3 var(--font-body);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   cursor: pointer;
 }
 
-.billingInput:checked + .billingOption {
+.billingOption[for="network-monthly"] {
+  grid-column: 1;
+}
+
+.billingOption[for="network-six-month"] {
+  grid-column: 2;
+}
+
+.billingTrack {
+  position: relative;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  border: 1px solid #111111;
+  border-radius: 3px;
   background: #111111;
-  color: #ffffff;
+  pointer-events: none;
+}
+
+.billingIndicator {
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: calc(50% - 3px);
+  border-radius: 1px;
+  background: #cc0000;
+  transform: translateX(0);
+  transition: transform 220ms ease;
+}
+
+.billingInput[id="network-six-month"]:checked ~ .billingTrack .billingIndicator {
+  transform: translateX(100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .billingIndicator {
+    transition: none;
+  }
 }
 
 .billingInput:focus-visible + .billingOption {
