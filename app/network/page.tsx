@@ -197,19 +197,32 @@ export default function NetworkPage() {
               don&apos;t need more information. You need counsel, clarity, and a trusted room of Kingdom
               leaders who are committed to building with faith, excellence, and eternal impact.
             </p>
-            <div className={styles.tagRow}>
-              <span>Christian entrepreneurs</span>
-              <span>Weekly mentorship</span>
-              <span>Kingdom business</span>
-            </div>
+
           </div>
           <div className={styles.pricingCard}>
             <p className={styles.cardEyebrow}>Membership</p>
             <h3 className={styles.membershipTitle}>The Kingdom Intelligence Network</h3>
-            <div className={styles.priceRow}>
-              <strong>$197</strong>
-              <span>per month</span>
-            </div>
+            <fieldset className={styles.billingSelector}>
+              <legend className={styles.billingLegend}>Billing options</legend>
+              <input className={styles.billingInput} type="radio" name="network-billing" id="network-monthly" defaultChecked />
+              <label className={styles.billingOption} htmlFor="network-monthly">Monthly</label>
+              <input className={styles.billingInput} type="radio" name="network-billing" id="network-six-month" />
+              <label className={styles.billingOption} htmlFor="network-six-month">6 months</label>
+              <div className={`${styles.priceOption} ${styles.monthlyPrice}`}>
+                <div className={styles.priceRow}>
+                  <strong>$197</strong>
+                  <span>per month</span>
+                </div>
+                <p className={styles.priceNote}>Billed monthly. Select this option at checkout.</p>
+              </div>
+              <div className={`${styles.priceOption} ${styles.sixMonthPrice}`}>
+                <div className={styles.priceRow}>
+                  <strong>$997</strong>
+                  <span>every 6 months</span>
+                </div>
+                <p className={styles.priceNote}>Billed $997 every 6 months. Select this option at checkout.</p>
+              </div>
+            </fieldset>
             <ul className={styles.bulletList}>
               <li>Weekly mentorship with Christian business leaders</li>
               <li>Executive Q&amp;A for real-time business decisions</li>

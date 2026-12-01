@@ -348,6 +348,75 @@
   color: #111111;
 }
 
+.billingSelector {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  min-width: 0;
+  margin: 20px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.billingLegend {
+  margin-bottom: 10px;
+  color: #6d6252;
+  font: 600 13px/1.5 var(--font-body);
+}
+
+.billingInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.billingOption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px;
+  border: 1px solid rgba(17, 17, 17, 0.1);
+  border-radius: 999px;
+  background: #f1ece1;
+  color: #6d6252;
+  font: 800 12px/1.3 var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.billingInput:checked + .billingOption {
+  background: #111111;
+  color: #ffffff;
+}
+
+.billingInput:focus-visible + .billingOption {
+  outline: 3px solid #8a1c13;
+  outline-offset: 3px;
+}
+
+.priceOption {
+  grid-column: 1 / -1;
+}
+
+.sixMonthPrice,
+.billingInput[id="network-six-month"]:checked ~ .monthlyPrice {
+  display: none;
+}
+
+.billingInput[id="network-six-month"]:checked ~ .sixMonthPrice {
+  display: block;
+}
+
+.priceNote {
+  margin: 10px 0 0;
+  color: #6d6252;
+  font: 600 13px/1.5 var(--font-body);
+}
+
 .priceRow {
   display: flex;
   align-items: flex-end;
