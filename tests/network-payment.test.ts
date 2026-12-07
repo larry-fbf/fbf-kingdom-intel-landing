@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {beforeWorkshopSms,smsChanged,smsTests,verifySmsAdded} from './workshop-sms-preservation.ts';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -22,7 +23,7 @@ test('only the approved Network markup and additive pricing CSS change runtime b
   const changed = execFileSync('git', ['diff', '--name-only', networkBase], {encoding:'utf8'}).trim().split('\n').filter(Boolean);
   const added = execFileSync('git', ['ls-files', '--others', '--exclude-standard'], {encoding:'utf8'}).trim().split('\n').filter(Boolean);
   const allowed = ['app/network/page.tsx', 'app/network/page.module.css', 'tests/network-payment.test.ts', 'tests/network-payment-preservation.ts', 'tests/workshop-disclaimer-preservation.ts', 'tests/workshop-disclaimer.test.ts'];
-  assert.ok([...changed, ...added].every(f => allowed.includes(f)), JSON.stringify({changed, added}));
+  assert.ok([...changed, ...added].every(f => allowed.includes(f)||smsChanged.includes(f)||smsTests.includes(f)), JSON.stringify({changed, added}));
 });
 
 test('removes only the intro badges, not the introduction or membership benefits', () => {
@@ -69,7 +70,8 @@ test('slider follow-up preserves immediate main outside approved copy and billin
   assert.equal(outsideBilling(css), outsideBilling(source('app/network/page.module.css')));
   const files = execFileSync('git', ['ls-tree', '-r', '--name-only', base], {encoding:'utf8'}).trim().split('\n');
   const allowed = ['app/network/page.tsx', 'app/network/page.module.css', 'tests/network-payment.test.ts', 'tests/network-payment-preservation.ts'];
-  for (const file of files.filter(f => !allowed.includes(f))) {
-    assert.equal(readFileSync(file).toString('base64'), execFileSync('git', ['show', `${base}:${file}`], {maxBuffer:64*1024*1024}).toString('base64'), file);
+  verifySmsAdded();
+  for (const file of files.filter(f => !allowed.includes(f)&&!smsTests.includes(f))) {
+    assert.equal(beforeWorkshopSms(file,readFileSync(file)).toString('base64'), execFileSync('git', ['show', `${base}:${file}`], {maxBuffer:64*1024*1024}).toString('base64'), file);
   }
 });
