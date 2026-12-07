@@ -1,0 +1,8 @@
+{
+  "app/lib/workshop-registration.ts": "c1fb47b0e847087ff9c440e2be8d2d2309c3ce944f40b24b22f0105a24705028",
+  "app/workshop/WorkshopRegistration.tsx": "d702f185a11dda1e55ba42807a68ca383dafb96179dde68590870cba35fcb455",
+  "app/workshop/build-without-borrowing.module.css": "a05a10fe8b801363bfdc5a72ea82c9784086d112e9f374c55485b5c9e42386b5",
+  "app/lib/workshop-sms.ts": "ce4eadc078fea43531c15de59877143a7803f1581ae00ca293ed0884fb10ca07",
+  "app/lib/workshop-sms-copy.ts": "b13f0e4b7f60568190e5f05c62ed43488747947a3c07529778ddd55429aec427"
+}
+

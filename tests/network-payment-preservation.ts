@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {beforeWorkshopSms} from './workshop-sms-preservation.ts';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 
@@ -9,6 +10,7 @@ const approved: Record<string, string> = {
 };
 
 export function beforeNetworkPayment(path: string, bytes: Buffer): Buffer {
+  bytes=beforeWorkshopSms(path,bytes);
   if (!approved[path]) return bytes;
   const original = execFileSync('git', ['show', `${networkBase}:${path}`]);
   if (bytes.equals(original)) return bytes;

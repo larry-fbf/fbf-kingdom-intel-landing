@@ -1,4 +1,5 @@
 import {createHmac,timingSafeEqual} from 'node:crypto';
+import {enrollWorkshopSms} from './workshop-sms.ts';
 import {registerWorkshopZoom} from './workshop-zoom.ts';
 import type {ZoomContact,ZoomOutcome} from './zoom-signup.ts';
 export const EVENT='kiw-dec-2026';
@@ -28,11 +29,13 @@ export async function register(input:unknown,fetcher:typeof fetch=fetch,zoom:(co
  await call('https://api.brevo.com/v3/contacts','POST',b,{email,listIds:[34],updateEnabled:true});
  const contact=await call(`https://api.brevo.com/v3/contacts/${encodeURIComponent(email)}`,'GET',b);
  if(!contact?.listIds?.includes(34))throw new Error('provider');
+ return {personId:id,email,firstName:first,lastName:last,currentPhones:(Array.isArray(person?.data?.values?.phone_numbers)?person.data.values.phone_numbers:[]).flatMap((v:unknown)=>v&&typeof v==='object'&&'phone_number' in v&&typeof v.phone_number==='string'?[v.phone_number]:[])};
  };
- // Existing list upserts and bounded Zoom registration run concurrently. No SMS,
- // event-history replacement or separate email send; Zoom owns confirmation.
+ // Existing lists and Zoom retain their acceptance contract. Optional SMS runs
+ // only after core success and never turns a completed registration into failure.
  const [saved,joined]=await Promise.allSettled([lists(),zoom({email,firstName:first,lastName:last,agreed:true})]);
  if(joined.status==='rejected'||(joined.status==='fulfilled'&&['pending','held'].includes(joined.value.status)))throw Object.assign(new Error('registration_uncertain'),{retryable:false});
  if(saved.status!=='fulfilled'||joined.status!=='fulfilled'||joined.value.status!=='registered')throw new Error('provider');
- return {ok:true,event:EVENT};
+ const sms=await enrollWorkshopSms(p,saved.value,fetcher);
+ return {ok:true,event:EVENT,sms};
 }

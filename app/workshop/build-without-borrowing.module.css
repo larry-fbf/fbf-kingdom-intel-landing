@@ -189,4 +189,10 @@
  .heroCopy .button { min-height:50px; margin-top:14px; padding:12px; font-size:13px; letter-spacing:.025em; }
  .heroCopy .schedule { font-size:13px; line-height:1.5; margin-top:10px!important; }
 }
+.modal [hidden] { display:none!important; }
+.modalForm .smsConsent { display:flex; align-items:flex-start; gap:10px; font-weight:400; font-size:13px; line-height:1.5; }
+.modalForm .smsConsent input { width:18px; height:18px; min-height:18px; flex:0 0 18px; margin-top:3px; accent-color:#cc0000; }
+.smsResult { padding:24px; color:#222; }
+.smsResult p { margin:16px 0; }
+.smsResult a { color:#a00; text-decoration:underline; }
 @media(prefers-reduced-motion:reduce) { .page * { transition:none!important; scroll-behavior:auto!important; } }

@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {smsAdded,verifySmsAdded} from './workshop-sms-preservation.ts';
 import {beforeNetworkPayment} from './network-payment-preservation.ts';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
@@ -20,5 +21,6 @@ test('all other runtime files and assets are byte-identical to immediate main',(
   assert.deepEqual(beforeNetworkPayment(file,readFileSync(file)),execFileSync('git',['show',`${base}:${file}`],{maxBuffer:64*1024*1024}),file);
  }
  const added=execFileSync('git',['ls-files','--others','--exclude-standard'],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
- assert.ok(added.every(f=>f.startsWith('tests/')),`Unexpected additions: ${added}`);
+ verifySmsAdded();
+ assert.ok(added.every(f=>f.startsWith('tests/')||smsAdded.includes(f)),`Unexpected additions: ${added}`);
 });
