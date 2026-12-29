@@ -1,3 +1,4 @@
+import {verifiedJanuaryChanges} from './jan13-preservation.ts';
 import test from 'node:test';
 import {smsAdded,verifySmsAdded} from './workshop-sms-preservation.ts';
 import {beforeNetworkPayment} from './network-payment-preservation.ts';
@@ -22,5 +23,6 @@ test('all other runtime files and assets are byte-identical to immediate main',(
  }
  const added=execFileSync('git',['ls-files','--others','--exclude-standard'],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
  verifySmsAdded();
- assert.ok(added.every(f=>f.startsWith('tests/')||smsAdded.includes(f)),`Unexpected additions: ${added}`);
+ const january=verifiedJanuaryChanges();
+ assert.ok(added.every(f=>f.startsWith('tests/')||smsAdded.includes(f)||january.includes(f)),`Unexpected additions: ${added}`);
 });

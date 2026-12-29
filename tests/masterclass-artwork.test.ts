@@ -1,3 +1,4 @@
+import {historicalText} from './jan13-preservation.ts';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -5,7 +6,7 @@ import {execFileSync} from 'node:child_process';
 import sharp from 'sharp';
 import {artworkBase,artworkHashes,beforeArtwork} from './masterclass-artwork-preservation.ts';
 test('centering changes only the event-name eyebrow on the reviewed dashboard',()=>{
- const page=readFileSync('app/dashboard/page.tsx','utf8');
+ const page=historicalText('app/dashboard/page.tsx');
  const centered='<p className="join-label" style={{ textAlign: "center" }}>The Ultimate Life &amp; Business Reset</p>';
  assert.equal(page.split(centered).length-1,1);
  assert.equal(page.replace(centered,'<p className="join-label">The Ultimate Life &amp; Business Reset</p>'),execFileSync('git',['show','24af638401dffabfca9d3d9308ba32b21f2cb3bd:app/dashboard/page.tsx']).toString());

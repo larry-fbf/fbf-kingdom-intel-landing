@@ -22,7 +22,7 @@ function load(path: string): any {
 const render = () => require('react-dom/server').renderToStaticMarkup(require('react').createElement(load('app/vip/thank-you/page.tsx').default));
 test('VIP next steps render before the optional regular-masterclass invitation', () => {
   const html = render();
-  const labels = ['Get ready for your VIP Business Mastermind.', 'Your VIP experience includes', 'Watch your inbox.', 'Prepare your question.', 'Join us with your camera on.', 'Share The Ultimate Life &amp; Business Reset with a friend.'];
+  const labels = ['Get ready for your VIP Business Mastermind.', 'Your VIP experience includes', 'Watch your inbox.', 'Prepare your question.', 'Join us with your camera on.', 'Share the Kingdom Intelligence Workshop with a friend.'];
   let previous = -1;
   for (const label of labels) {
     const index = html.indexOf(label);
@@ -36,9 +36,8 @@ test('VIP next steps render before the optional regular-masterclass invitation',
   assert.match(html, /What would overcoming it look like/);
   assert.match(html, /What specific question would you like us to answer/);
   assert.match(html, /Questions sent in advance get priority/);
-  assert.match(html, /Wednesday, January 6/);
-  assert.match(html, /Thursday, January 7, 2027/);
-  assert.match(html, /7:00 PM CST/);
+  assert.match(html, /Not scheduled/);
+  assert.doesNotMatch(html, /January [67]|7:00 PM CST/);
   assert.doesNotMatch(html, /8 PM Eastern|5 PM Pacific/);
   assert.match(html, /href="\/dashboard"/);
   assert.match(html, /value="https:\/\/www.kingdomintel.com\/"/);

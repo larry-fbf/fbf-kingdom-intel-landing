@@ -45,13 +45,13 @@ export default function ShareMasterclassSection({ steps }: ShareMasterclassSecti
       <div className={styles.container}>
         <div className={styles.shareCard}>
           <p className={styles.eyebrowRed}>Invite someone</p>
-          <h2>Share The Ultimate Life &amp; Business Reset with a friend.</h2>
+          <h2>Share the Kingdom Intelligence Workshop with a friend.</h2>
           <p>
             Copy this link and invite a business owner ready to build with God&rsquo;s wisdom,
             without sacrificing peace, family, or purpose.
           </p>
           <div className={styles.copyRow}>
-            <input readOnly value={SHARE_LINK} aria-label="Masterclass share link" />
+            <input readOnly value={SHARE_LINK} aria-label="Workshop share link" />
             <button type="button" data-copy-share-link onClick={copyShareLink}>
               {copyStatus}
             </button>

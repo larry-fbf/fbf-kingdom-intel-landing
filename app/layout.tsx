@@ -2,37 +2,14 @@ import type { Metadata } from "next";
 import AttributionTracker from "./components/AttributionTracker";
 import MicrosoftClarity from "./components/MicrosoftClarity";
 
+const title = "Kingdom Intelligence Workshop | January 13, 2027";
+const description = "Clarify Your Vision. Multiply Your Profits. Build Your Legacy. Explore the Legacy Framework with Larry and Staci Wallace in one free Zoom session, noon to 3 PM Central.";
+const hosts = "/images/staci-larry-split.webp";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.kingdomintel.com"),
-  title: "The Ultimate Life & Business Reset | Kingdom Intelligence",
-  description:
-    "Free 3-day live online event for faith-driven business owners. January 5-7, 2027. Change your habits and you’ll change your world!",
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    title: "The Ultimate Life & Business Reset | Kingdom Intelligence",
-    description:
-      "Free 3-day live event January 5-7, 2027. Build a profitable business without sacrificing your peace, family, or purpose.",
-    url: "/",
-    siteName: "Kingdom Intel",
-    images: [
-      {
-        url: "/images/og-share.jpg",
-        width: 1080,
-        height: 1080,
-        alt: "The Ultimate Life & Business Reset",
-      },
-    ],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "The Ultimate Life & Business Reset | Kingdom Intelligence",
-    description:
-      "Free 3-day live event January 5-7, 2027. Learn how to scale your business God's way.",
-    images: ["/images/og-share.jpg"],
-  },
+  title, description, alternates: { canonical: "/" },
+  openGraph: { title, description, url: "/", siteName: "Kingdom Intel", type: "website", images: [{url:hosts,alt:"Larry and Staci Wallace"}] },
+  twitter: {card:"summary_large_image", title, description, images:[hosts]},
   icons: {
     icon: "/favicon.png?v=fbf-white",
     shortcut: "/favicon.ico?v=fbf-white",
@@ -217,7 +194,7 @@ a { color: inherit; text-decoration: none; }
   .cta-btn { width: 100% !important; text-align: center !important; padding: 16px 20px !important; font-size: 16px !important; box-sizing: border-box !important; }
 
   /* ── SECTION PADDING ── */
-  section { padding-top: 56px !important; padding-bottom: 56px !important; padding-left: 0 !important; padding-right: 0 !important; }
+  section:not(.jan, .jan *) { padding-top: 56px !important; padding-bottom: 56px !important; padding-left: 0 !important; padding-right: 0 !important; }
   section > div { padding-left: 20px !important; padding-right: 20px !important; }
 
   /* Homepage: remove stacked bottom space and the already-empty event-bar gap. */
