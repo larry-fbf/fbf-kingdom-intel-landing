@@ -1,12 +1,16 @@
 import { readFileSync } from "node:fs";
 
 const checks = [
+  ...['app/page.tsx', 'app/dashboard/page.tsx', 'app/thank-you/page.tsx', 'app/dashboard/ShareMasterclassButton.tsx', 'app/layout.tsx'].map(file => ({
+    file, mustInclude: ['Kingdom Intelligence Workshop'],
+    mustNotMatch: [/JAN13_LOCAL_REVIEW|LocalReview|data-review|Ultimate Life|three-day|zoom\.us|\bVIP\b|January 5–7/i],
+  })),
   {
     file: "app/page.tsx",
     mustInclude: [
       '<EventTime variant="dates" />',
       '<EventTime />',
-      '<EventTime variant="time" />',
+      '<EventTime variant="range" />',
     ],
     mustNotMatch: [
       /June\s*9/i,

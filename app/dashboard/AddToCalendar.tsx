@@ -23,7 +23,7 @@ export default function AddToCalendar() {
         <div className="action-meta"><span className="action-step">Step 1</span></div>
         <p className="action-eyebrow">Calendar</p>
         <h2 className="action-title" id="calendar-title">Add to Calendar</h2>
-        <p className="action-detail"><EventTime variant="dates" /><br /><EventTime variant="range" /> each day.</p>
+        <p className="action-detail"><EventTime variant="dates" /><br /><EventTime variant="range" /></p>
       </div>
       <details>
         <summary className="action-cta">Add to Calendar</summary>

@@ -14,17 +14,17 @@ test('January accepts only independently verified January destinations', () => {
  assert.deepEqual(getLaunchConfig('regular', env), {attioList:env.KI_JANUARY_2027_ATTIO_LIST_ID,eventOption:env.KI_JANUARY_2027_ATTIO_EVENT_OPTION_ID,brevoList:32,smsList:env.KI_JANUARY_2027_SIMPLETEXTING_LIST_ID});
  assert.equal(getLaunchConfig('regular',{...env,KI_JANUARY_2027_ATTIO_EVENT_OPTION_ID:'e4039e80-b639-4481-b24d-c00aa5b6390d'}),null);
 });
-test('January calendar is a fresh three-day noon to one Central series',()=>{
+test('January calendar is a fresh one-session noon to three Central event',()=>{
  const ics=calendarIcs().replace(/\r\n /g,'');
- for (const value of ['DTSTART:20270105T180000Z','DTEND:20270105T190000Z','UID:kingdom-intelligence-20270105-series@kingdomintel.com','RRULE:FREQ=DAILY;COUNT=3','WN_ZwyUtBhmTzeerZ1Wy9LLPw']) assert.ok(ics.includes(value),value);
- assert.doesNotMatch(ics,/202611|WN_Pljs/);
+ for (const value of ['DTSTART:20270113T180000Z','DTEND:20270113T210000Z','UID:kiw-legacy-20270113T180000Z@kingdomintel.com']) assert.ok(ics.includes(value),value);
+ assert.doesNotMatch(ics,/202611|WN_|RRULE/);
 });
 test('January dashboard resets only masterclass replay players, retaining bonus mount',()=>{
  const page=readFileSync('app/dashboard/page.tsx','utf8');
- assert.equal((page.match(/title: "Replay Coming Soon"/g)||[]).length,3);
+ assert.equal((page.match(/data-replay="workshop"/g)||[]).length,1);
  assert.doesNotMatch(page,/<iframe|videoUrl|1245584339|1245979460|1246403206/);
  assert.match(page,/<BonusContent \/>/);
- assert.match(page,/<EventTime \/>/); assert.match(page,/<EventTime event="vip" \/>/);
+ assert.match(page,/<EventTime\s*\/>/); assert.doesNotMatch(page,/<EventTime event="vip" \/>/);
 });
 
 // Every edited application file must equal only the reviewed forward edits on main.
@@ -44,7 +44,7 @@ test('full application, assets and configuration scope remains exact',()=>{
 
 test('mobile banner and registration modal have no stale event year or month',()=>{
  const page=readFileSync('app/page.tsx','utf8');
- assert.ok(page.includes('Free Event &middot; <EventTime variant="shortDates" />'));
- assert.ok(page.includes('Free three-day live masterclass · <EventTime variant="dates" />'));
+ assert.ok(page.includes('Free Workshop &middot; <EventTime variant="shortDates" />'));
+ assert.ok(page.includes('Free live workshop<br /><EventTime />'));
  assert.doesNotMatch(page,/Nov(?:ember)? 10/);
 });

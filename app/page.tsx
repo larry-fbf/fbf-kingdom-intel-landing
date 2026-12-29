@@ -9,8 +9,7 @@ import { FUNNEL_EVENTS } from "./lib/funnel-events";
 import { postJsonWithTimeout, RegistrationRequestError } from "./lib/post-json";
 import { captureAttributionFromCurrentUrl, getStoredAttribution } from "./lib/attribution";
 import TrackedVimeoVideo from "./components/TrackedVimeoVideo";
-
-const REGISTER_URL = "#register";
+import styles from "./home-workshop.module.css";
 
 function getBrowserTimeZone() {
   try {
@@ -91,22 +90,22 @@ function RegisterModal({ onClose }: { onClose: () => void }) {
       alignItems: "center", justifyContent: "center", padding: "20px",
       backdropFilter: "blur(4px)",
     }}>
-      <div onClick={e => e.stopPropagation()} className="modal-inner" style={{
+      <div onClick={e => e.stopPropagation()} id="workshop-registration" role="dialog" aria-modal="true" aria-labelledby="workshop-registration-title" className={`modal-inner ${styles.panel}`} style={{
         background: "#FFFFFF", borderRadius: "16px", padding: "48px 40px",
         maxWidth: "540px", width: "100%", position: "relative",
         maxHeight: "92vh", overflowY: "auto",
         boxShadow: "0 24px 80px rgba(0,0,0,0.5)"
       }}>
-        <button aria-label="Close registration form" onClick={onClose} style={{ position: "absolute", top: "16px", right: "20px", background: "none", border: "none", fontSize: "20px", cursor: "pointer", color: "#aaa", lineHeight: 1, fontWeight: 700 }}>X</button>
+        <button aria-label="Close registration form" onClick={onClose} style={{ position: "absolute", top: "4px", right: "4px", background: "none", border: "none", fontSize: "20px", cursor: "pointer", color: "#555", width: "44px", height: "44px", lineHeight: 1, fontWeight: 700 }}>X</button>
 
         <>
             <div style={{ textAlign: "center", marginBottom: "28px" }}>
               <Image src="/images/fbf-logo-black.png" alt="FBF" width={41} height={36} sizes="41px" style={{ height: "36px", width: "auto", marginBottom: "20px", display: "inline-block" }} />
-              <h2 style={{ fontSize: "clamp(20px, 3vw, 26px)", fontWeight: 900, color: "#111", lineHeight: 1.2, marginBottom: "8px" }}>
-                The Ultimate Life &amp; Business Reset
+              <h2 id="workshop-registration-title" style={{ fontSize: "clamp(20px, 3vw, 26px)", fontWeight: 900, color: "#111", lineHeight: 1.2, marginBottom: "8px" }}>
+                Kingdom Intelligence Workshop
               </h2>
               <p style={{ fontSize: "14px", color: "#CC0000", fontFamily: "'Work Sans', sans-serif", fontWeight: 600 }}>
-                Free three-day live masterclass · <EventTime variant="dates" />
+                Free live workshop<br /><EventTime />
               </p>
             </div>
 
@@ -196,8 +195,8 @@ function CTAButton({ text = "SAVE MY SEAT", dark = false, onOpen }: { text?: str
       }}>
         {text}
       </button>
-      <span style={{ fontSize: "13px", color: dark ? "#888" : "rgba(255,255,255,0.55)", fontStyle: "italic" }}>
-        $7,500 Value. Limited seats. Live online event.
+      <span style={{ fontSize: "13px", color: dark ? "#555" : "rgba(255,255,255,0.8)", fontStyle: "italic" }}>
+        Free to attend · Live on Zoom
       </span>
     </div>
   );
@@ -206,7 +205,7 @@ function CTAButton({ text = "SAVE MY SEAT", dark = false, onOpen }: { text?: str
 /* -- HERO -- */
 function Hero({ onOpen }: { onOpen: () => void }) {
   return (
-    <section className="hero-section" style={{ background: "#0d0d0d", position: "relative", overflow: "hidden", marginBottom: 0, borderBottom: "none" }}>
+    <section className={`hero-section ${styles.hero}`} style={{ background: "#0d0d0d", position: "relative", overflow: "hidden", marginBottom: 0, borderBottom: "none" }}>
       <Image
         src="/images/hero-ai-bg.png"
         alt=""
@@ -240,7 +239,7 @@ function Hero({ onOpen }: { onOpen: () => void }) {
             alt="Staci and Larry Wallace"
             width={1080}
             height={1080}
-            sizes="(max-width: 900px) 16px, 44vw"
+            sizes="(max-width: 768px) 78vw, 48vw"
             className="hero-photo"
           />
           </div>
@@ -249,32 +248,19 @@ function Hero({ onOpen }: { onOpen: () => void }) {
         <div className="hero-text-col">
 
           {/* Headline */}
-          <div className="reset-heading">
-            <p className="reset-brand">Kingdom Intelligence</p>
-            <h1 className="reset-title">The Ultimate Life &amp; Business Reset</h1>
-            <p className="reset-tagline">Change your habits and you’ll change your world!</p>
+          <div className={styles.heading}>
+            <p className={styles.eyebrow}>Kingdom Intelligence Workshop</p>
+            <h1 className={styles.title}>
+              <span>Clarify Your Vision.</span>{" "}
+              <span>Multiply Your Profits.</span>{" "}
+              <span>Build Your Legacy.</span>
+            </h1>
           </div>
-
-          {/* Divider */}
-          <div style={{ width: "60px", height: "2px", background: "#BB945A", margin: "0 auto 28px" }} />
-
-          {/* Subline */}
-          <p style={{
-            fontSize: "clamp(14px, 1.4vw, 18px)", color: "rgba(255,255,255,0.65)",
-            lineHeight: 1.7, marginBottom: "36px", fontFamily: "'Work Sans', sans-serif", maxWidth: "480px",
-          }}>
-            A free three-day live masterclass with Larry &amp; Staci Wallace for faith-driven entrepreneurs ready to build a profitable business without sacrificing their peace, family, or purpose.
+          <p className={styles.intro}>
+            Join Larry &amp; Staci Wallace for a free three-hour workshop on growing a profitable business without sacrificing your family or your God-given calling.
           </p>
-
+          <p className={styles.when}><EventTime /></p>
           <CTAButton onOpen={onOpen} />
-
-          {/* Event details bar */}
-          <div className="hero-event-bar">
-            <div>
-              <div style={{ fontSize: "10px", letterSpacing: "0.2em", textTransform: "uppercase" as const, color: "#BB945A", fontFamily: "'Work Sans', sans-serif", fontWeight: 700, marginBottom: "4px" }}>Date</div>
-              <div style={{ fontSize: "clamp(13px, 1.2vw, 16px)", color: "#FFFFFF", fontFamily: "'Work Sans', sans-serif", fontWeight: 600 }}><EventTime /></div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -282,25 +268,25 @@ function Hero({ onOpen }: { onOpen: () => void }) {
 }
 
 /* -- EVENT DETAILS -- */
-function EventDetails() {
+function EventDetails({ onOpen }: { onOpen: () => void }) {
   const ref = useScrollReveal();
   return (
     <section style={{ background: "#FFFFFF", padding: "80px 20px", borderTop: "none" }}>
       <div ref={ref} className="section-reveal" style={{ maxWidth: "860px", margin: "0 auto", textAlign: "center" }}>
         <h2 style={{ fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 900, color: "#111111", lineHeight: 1.15, marginBottom: "28px" }}>
-          Your Next Season Starts With the Habits You Build Today.
+          If you doubled your sales, would you have more freedom or just twice the work?
         </h2>
         <p style={{ fontSize: "18px", color: "#444444", lineHeight: 1.85, marginBottom: "24px", maxWidth: "780px", margin: "0 auto 24px", fontFamily: "'Work Sans', sans-serif" }}>
-          Building a business should not mean losing sight of your family, your peace, or the purpose God has given you. Take three days to step back and consider how you are living and leading.
+          A full calendar and a growing team can look like success. But if every decision still lands on your desk, growth can cost you the very freedom you started your business to create.
         </p>
         <p style={{ fontSize: "18px", color: "#111111", lineHeight: 1.85, marginBottom: "32px", maxWidth: "780px", margin: "0 auto 32px", fontFamily: "'Work Sans', sans-serif", fontWeight: 600 }}>
-          Join Larry and Staci Wallace for The Ultimate Life &amp; Business Reset, a free three-day live masterclass. Through the E.C.H.O. Framework, explore Spirit-led wisdom and practical business strategy for building without sacrificing what matters most.
+          In one live session, Larry and Staci will share the Legacy Framework to help you decide where to focus, what needs to change to protect your profit, and who can help carry the vision God has given you.
         </p>
         <div className="event-details-row" style={{ display: "flex", justifyContent: "center", gap: "40px", flexWrap: "wrap", marginBottom: "32px" }}>
           {[
             { label: "Date", value: <EventTime variant="dates" /> },
-            { label: "Time", value: <><EventTime variant="time" /> Daily</> },
-            { label: "Format", value: "Free Live Online Event" },
+            { label: "Time", value: <EventTime variant="range" /> },
+            { label: "Format", value: "One live session on Zoom" },
           ].map((item, i) => (
             <div key={i} style={{ textAlign: "center" }}>
               <p style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase" as const, color: "#CC0000", marginBottom: "6px", fontFamily: "'Work Sans', sans-serif" }}>{item.label}</p>
@@ -308,13 +294,13 @@ function EventDetails() {
             </div>
           ))}
         </div>
-        <p style={{ fontSize: "19px", color: "#CC0000", fontStyle: "italic", fontWeight: 700 }}>FREE For A Limited Time Only (A $7,500 Value)</p>
+        <CTAButton onOpen={onOpen} dark />
       </div>
     </section>
   );
 }
 
-/* -- VSL -- */
+/* -- TESTIMONIALS 3 -- */
 function VSLSection({ onOpen }: { onOpen: () => void }) {
   const ref = useScrollReveal();
   return (
@@ -340,7 +326,6 @@ function VSLSection({ onOpen }: { onOpen: () => void }) {
   );
 }
 
-/* -- TESTIMONIALS 3 -- */
 const testimonials3 = [
   { name: "Kyler Kropf", title: "Founder, SaddleBrookeLife", quote: "I was an 8th-grade dropout with zero business experience. Larry & Staci helped our company grow to $13 million in 9 months and over $60 million in 3 years!", photo: "/images/kyler-headshot.png" },
   { name: "Dallas Marley", title: "Marketing Specialist & Entrepreneur", quote: "In less than 12 months, we paid off over $2 million in debt, moved to Ecuador, and stepped into the life of our dreams.", photo: "/images/dallas-headshot.jpg" },
@@ -368,8 +353,8 @@ function Testimonials3() {
   return (
     <section style={{ background: "#111111", padding: "80px 20px" }}>
       <div ref={ref} className="section-reveal" style={{ maxWidth: "1100px", margin: "0 auto" }}>
-        <h2 style={{ fontSize: "clamp(32px, 5vw, 52px)", fontWeight: 900, color: "#FFFFFF", textAlign: "center", marginBottom: "48px", lineHeight: 1.15, textTransform: "uppercase" as const, letterSpacing: "0.02em" }}>RESULTS MATTER...</h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "24px" }}>
+        <h2 style={{ fontSize: "clamp(32px, 5vw, 52px)", fontWeight: 900, color: "#FFFFFF", textAlign: "center", marginBottom: "48px", lineHeight: 1.15, textTransform: "uppercase" as const, letterSpacing: "0.02em" }}>From Fueled By Fire Clients</h2>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "24px" }}>
           {testimonials3.map((t, i) => <TestimonialCard key={i} t={t} />)}
         </div>
       </div>
@@ -392,20 +377,17 @@ function Invitation({ onOpen }: { onOpen: () => void }) {
           <div style={{ maxWidth: "520px" }}>
             <p style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase" as const, color: "#C9A55A", marginBottom: "12px", fontFamily: "'Work Sans', sans-serif" }}>A Personal Word From Larry &amp; Staci</p>
             <h2 style={{ fontSize: "clamp(22px, 2.8vw, 32px)", fontWeight: 900, color: "#FFFFFF", lineHeight: 1.2, marginBottom: "28px" }}>
-              A Kingdom Blueprint for Scaling Business Without Sacrificing Family, Peace, or Purpose.
+              What do you want your business to make possible?
             </h2>
             <div style={{ width: "48px", height: "2px", background: "#CC0000", marginBottom: "28px", borderRadius: "2px" }} />
             <p style={{ fontSize: "17px", color: "rgba(255,255,255,0.82)", lineHeight: 1.85, marginBottom: "20px", fontFamily: "'Work Sans', sans-serif" }}>
-              Your daily habits shape how you live and lead. <span style={{ color: "#C9A55A", fontWeight: 700, fontSize: "19px" }}>Kingdom Intelligence begins with seeking God&rsquo;s wisdom for the life and business He has entrusted to you.</span> Growth calls for more than working harder. It calls for clear vision, wise stewardship, and leadership that protects what matters most.
+              <span style={{ color: "#C9A55A", fontWeight: 700 }}>Kingdom Intelligence begins with seeking God&rsquo;s wisdom for the life and business He has entrusted to you.</span>
             </p>
             <p style={{ fontSize: "17px", color: "rgba(255,255,255,0.82)", lineHeight: 1.85, marginBottom: "20px", fontFamily: "'Work Sans', sans-serif" }}>
-              This three-day immersive experience is designed for faith-driven leaders who are ready to build highly profitable, purpose-driven companies without sacrificing their peace, family, or calling.
+              Maybe you want to be home for dinner without taking a call. Maybe you want your company to fund a ministry you care about or give someone on your team the chance to lead.
             </p>
             <p style={{ fontSize: "17px", color: "rgba(255,255,255,0.82)", lineHeight: 1.85, marginBottom: "20px", fontFamily: "'Work Sans', sans-serif" }}>
-              Each day will guide you through our <span style={{ color: "#C9A55A", fontWeight: 700, fontSize: "19px" }}>E.C.H.O. Framework</span>: a step-by-step process that fuses spiritual alignment with practical business strategy. When your life and leadership align with your divine mandate, you stop chasing money and begin igniting movements.
-            </p>
-            <p style={{ fontSize: "19px", color: "#FFFFFF", lineHeight: 1.7, marginBottom: "28px", fontFamily: "'Frank Ruhl Libre', Georgia, serif", fontWeight: 700, fontStyle: "italic" }}>
-              What will your echo be? Playing small has never built a Kingdom.<br />Now is the moment to go ALL IN.
+              Bring that vision with you. We&rsquo;ll spend three hours looking at the business decisions that can bring it closer.
             </p>
             <p style={{ fontSize: "17px", fontStyle: "italic", color: "rgba(255,255,255,0.5)", marginBottom: "32px", fontFamily: "'Frank Ruhl Libre', Georgia, serif" }}>
               Blessings,<br /><strong style={{ color: "#FFFFFF", fontStyle: "normal" }}>Larry &amp; Staci Wallace</strong>
@@ -422,48 +404,39 @@ function Invitation({ onOpen }: { onOpen: () => void }) {
         </p>
         <div style={{ width: "60px", height: "3px", background: "rgba(255,255,255,0.4)", margin: "24px auto 16px", borderRadius: "2px" }} />
         <p style={{ fontSize: "14px", color: "rgba(255,255,255,0.8)", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase" as const, position: "relative", zIndex: 1, fontFamily: "'Work Sans', sans-serif" }}>&ndash; Staci Wallace</p>
-          <p style={{ fontSize: "17px", color: "rgba(255,255,255,0.82)", lineHeight: 1.75, maxWidth: "640px", margin: "24px auto 0", fontFamily: "'Work Sans', sans-serif", position: "relative", zIndex: 1 }}>A reset is an invitation to examine your habits, return to God&rsquo;s wisdom, and build with intention so your business grows without losing its soul.</p>
       </div>
     </section>
   );
 }
 
-/* -- ECHO BLUEPRINT -- */
-const echoItems = [
-  { letter: "E", label: "Economic Stewardship", tagline: "ECONOMIC STEWARDSHIP", description: "Design profitable systems and financial architecture that fund and sustain your God-sized vision." },
-  { letter: "C", label: "Clarity Of Vision", tagline: "CLARITY OF VISION", description: "Clarify and communicate your God-given vision so your leaders can carry it forward without you becoming the bottleneck." },
-  { letter: "H", label: "Human Infrastructure", tagline: "HUMAN INFRASTRUCTURE", description: "Transition from founder-dependent to team-managed. Your company should scale beyond you, not because of you." },
-  { letter: "O", label: "Operational Excellence", tagline: "OPERATIONAL EXCELLENCE", description: "Deploy AI, automation, and operational architecture that removes friction, increases speed, and allows your company to grow without chaos." },
+/* -- WORKSHOP PREVIEW -- */
+const workshopTopics = [
+  { label: "Vision", question: "Which opportunity deserves your yes?", detail: "Weigh the opportunities in front of you against the work you believe God has called you to do." },
+  { label: "Profit", question: "What do you keep from each new sale?", detail: "Look beyond revenue to see where a busy offer may be using more time and money than it returns." },
+  { label: "Legacy", question: "What could your team carry without you?", detail: "Consider which decisions still depend on you and where another leader could begin taking responsibility." },
 ];
 
-function ECHOBlueprint({ onOpen }: { onOpen: () => void }) {
+function LegacySection({ onOpen }: { onOpen: () => void }) {
   const ref = useScrollReveal();
   const [active, setActive] = useState(0);
+  const topic = workshopTopics[active];
   return (
-    <section style={{ background: "#111111", padding: "80px 20px" }}>
-      <div ref={ref} className="section-reveal" style={{ maxWidth: "1000px", margin: "0 auto" }}>
-        
-        <h2 style={{ fontSize: "clamp(28px, 4vw, 48px)", fontWeight: 900, color: "#FFFFFF", marginBottom: "12px", textAlign: "center", lineHeight: 1.1 }}>The E.C.H.O. Framework</h2>
-        <p style={{ fontSize: "16px", color: "rgba(255,255,255,0.45)", textAlign: "center", marginBottom: "56px", fontFamily: "'Work Sans', sans-serif", maxWidth: "560px", margin: "0 auto 56px" }}>
-          Explore our signature E.C.H.O. Framework for aligning your life, leadership, and business with wise stewardship and your God-given vision.
-        </p>
-        <div className="echo-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "16px", marginBottom: "40px" }}>
-          {echoItems.map((item, i) => (
-            <button key={i} onClick={() => setActive(i)} style={{ background: active === i ? "rgba(204,0,0,0.1)" : "rgba(255,255,255,0.03)", border: active === i ? "1px solid rgba(204,0,0,0.6)" : "1px solid rgba(255,255,255,0.08)", borderRadius: "12px", padding: "32px 20px", cursor: "pointer", textAlign: "center", transition: "all 0.25s ease", outline: "none" }}>
-              <div style={{ fontSize: "clamp(52px, 6vw, 72px)", fontWeight: 900, lineHeight: 1, color: active === i ? "#FFFFFF" : "rgba(255,255,255,0.15)", fontFamily: "'Frank Ruhl Libre', Georgia, serif", transition: "color 0.25s ease", marginBottom: "12px" }}>{item.letter}</div>
-              <p style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.15em", textTransform: "uppercase" as const, color: active === i ? "#CC0000" : "rgba(255,255,255,0.35)", fontFamily: "'Work Sans', sans-serif", transition: "color 0.25s ease", lineHeight: 1.4 }}>{item.label}</p>
+    <section className={styles.legacy} aria-labelledby="legacy-title">
+      <div ref={ref} className="section-reveal">
+        <h2 id="legacy-title">The Legacy Framework</h2>
+        <p>Explore the questions we’ll bring to the workshop.</p>
+        <div className={styles.topics} role="group" aria-label="Workshop topics">
+          {workshopTopics.map(({ label }, index) => (
+            <button key={label} type="button" aria-pressed={active === index} aria-controls="workshop-question" onClick={() => setActive(index)}>
+              {label}
             </button>
           ))}
         </div>
-        <div className="echo-detail" style={{ background: "rgba(204,0,0,0.06)", border: "1px solid rgba(204,0,0,0.2)", borderRadius: "16px", padding: "40px 48px", minHeight: "140px" }}>
-          
-          <h3 style={{ fontSize: "clamp(22px, 2.8vw, 32px)", fontWeight: 900, color: "#FFFFFF", marginBottom: "14px", lineHeight: 1.2 }}>{echoItems[active].tagline}</h3>
-          <p style={{ fontSize: "17px", color: "rgba(255,255,255,0.72)", lineHeight: 1.8, fontFamily: "'Work Sans', sans-serif", maxWidth: "700px" }}>{echoItems[active].description}</p>
+        <div id="workshop-question" className={styles.answer} aria-live="polite" aria-atomic="true">
+          <h3>{topic.question}</h3>
+          <p>{topic.detail}</p>
         </div>
-        <div style={{ textAlign: "center", marginTop: "40px" }}>
-          <button onClick={onOpen} className="cta-btn" style={{ background: "linear-gradient(135deg, #AA0000 0%, #CC0000 50%, #AA0000 100%)", color: "#FFFFFF", fontWeight: 800, padding: "18px 48px", borderRadius: "5px", fontSize: "18px", cursor: "pointer", textTransform: "uppercase", letterSpacing: "0.08em", boxShadow: "0 6px 24px rgba(204,0,0,0.45)", fontFamily: "'Work Sans', sans-serif", border: "none" }}>SAVE MY SEAT</button>
-          <div style={{ fontSize: "13px", color: "rgba(255,255,255,0.55)", fontStyle: "italic", marginTop: "10px" }}>$7,500 Value. Limited seats. Live online event.</div>
-        </div>
+        <CTAButton onOpen={onOpen} />
       </div>
     </section>
   );
@@ -471,9 +444,9 @@ function ECHOBlueprint({ onOpen }: { onOpen: () => void }) {
 
 /* -- PREPARE -- */
 const prepSteps = [
-  { number: "01", title: "Block Your Calendar", body: <>All sessions are LIVE <EventTime />. Set your notifications and treat these three days like a board meeting, not a webinar.</> },
-  { number: "02", title: "Bring Your Biggest Challenge", body: "Come with the one thing that's been holding your business back. We built this Masterclass to solve real problems in real time." },
-  { number: "03", title: "Invite Collaborators", body: "Bring your team or key leaders so implementation happens immediately after the event." },
+  { number: "01", title: "Block Three Hours", body: <>Join us live on <EventTime />. Protect the full session so you have time to work on your business.</> },
+  { number: "02", title: "Bring One Decision", body: "Think about a decision you’ve been putting off. What would change for your business or your family if you made it?" },
+  { number: "03", title: "Invite a Key Leader", body: "Share the registration page with the person who will help you put your plan into practice." },
 ];
 
 function NoteSection({ onOpen }: { onOpen: () => void }) {
@@ -482,11 +455,8 @@ function NoteSection({ onOpen }: { onOpen: () => void }) {
     <section style={{ background: "#FFFFFF", padding: "80px 20px", borderTop: "none" }}>
       <div ref={ref} className="section-reveal" style={{ maxWidth: "960px", margin: "0 auto" }}>
         <p style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase" as const, color: "#CC0000", marginBottom: "16px", textAlign: "center", fontFamily: "'Work Sans', sans-serif" }}>Before You Arrive</p>
-        <h2 style={{ fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 900, color: "#111111", marginBottom: "12px", textAlign: "center", lineHeight: 1.15 }}>How to Prepare for the 3 Days</h2>
-        <p style={{ fontSize: "17px", color: "#888", textAlign: "center", marginBottom: "52px", fontFamily: "'Work Sans', sans-serif", maxWidth: "560px", margin: "0 auto 52px" }}>
-          Leaders who come prepared get the most out of every session.
-        </p>
-        <div className="prep-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "24px", marginBottom: "56px" }}>
+        <h2 style={{ fontSize: "clamp(28px, 4vw, 44px)", fontWeight: 900, color: "#111111", marginBottom: "12px", textAlign: "center", lineHeight: 1.15 }}>How to Prepare for the Workshop</h2>
+        <div className="prep-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", marginTop: "40px", gap: "24px", marginBottom: "56px" }}>
           {prepSteps.map((step, i) => (
             <div key={i} style={{ borderTop: "3px solid #CC0000", paddingTop: "24px" }}>
               <p style={{ fontSize: "32px", fontWeight: 900, color: "rgba(0,0,0,0.08)", fontFamily: "'Frank Ruhl Libre', Georgia, serif", lineHeight: 1, marginBottom: "8px" }}>{step.number}</p>
@@ -497,7 +467,6 @@ function NoteSection({ onOpen }: { onOpen: () => void }) {
         </div>
         <div style={{ textAlign: "center" }}>
           <button onClick={onOpen} className="cta-btn" style={{ background: "linear-gradient(135deg, #AA0000 0%, #CC0000 50%, #AA0000 100%)", color: "#FFFFFF", fontWeight: 800, padding: "18px 48px", borderRadius: "5px", fontSize: "18px", cursor: "pointer", textTransform: "uppercase", letterSpacing: "0.08em", boxShadow: "0 6px 24px rgba(204,0,0,0.45)", fontFamily: "'Work Sans', sans-serif", border: "none" }}>SAVE MY SEAT</button>
-          <div style={{ fontSize: "13px", color: "#888", fontStyle: "italic", marginTop: "10px" }}>$7,500 Value. Limited seats. Live online event.</div>
         </div>
       </div>
     </section>
@@ -533,7 +502,7 @@ function MoreTestimonials() {
   return (
     <section style={{ background: "#111111", padding: "80px 20px" }}>
       <div ref={ref} className="section-reveal" style={{ maxWidth: "1100px", margin: "0 auto" }}>
-        <p style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase" as const, color: "#C9A55A", textAlign: "center", marginBottom: "12px", fontFamily: "'Work Sans', sans-serif" }}>Kingdom Leaders</p>
+        <p style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase" as const, color: "#C9A55A", textAlign: "center", marginBottom: "12px", fontFamily: "'Work Sans', sans-serif" }}>Fueled By Fire Clients</p>
         <h2 style={{ fontSize: "clamp(32px, 5vw, 48px)", fontWeight: 900, color: "#FFFFFF", textAlign: "center", marginBottom: "48px", lineHeight: 1.15 }}>Lives Changed. Businesses Built.</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "20px", marginBottom: "36px" }} className="slider-grid">
           {visible.map((t, i) => (
@@ -572,20 +541,15 @@ function FinalCTA({ onOpen }: { onOpen: () => void }) {
   return (
     <section style={{ background: "#FFFFFF", padding: "100px 20px", position: "relative", overflow: "hidden" }}>
       <div ref={ref} className="section-reveal" style={{ maxWidth: "820px", margin: "0 auto", textAlign: "center", position: "relative", zIndex: 1 }}>
-        <p style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase" as const, color: "#CC0000", marginBottom: "20px", fontFamily: "'Work Sans', sans-serif" }}><EventTime variant="dates" /> &middot; Free Live Event</p>
+        <p style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase" as const, color: "#CC0000", marginBottom: "20px", fontFamily: "'Work Sans', sans-serif" }}><EventTime /></p>
         <h2 style={{ fontSize: "clamp(34px, 5vw, 56px)", fontWeight: 900, color: "#111111", marginBottom: "20px", lineHeight: 1.1 }}>
-          Playing Small Has Never<br />Changed The World.
+          What will you build this year?
         </h2>
         <p style={{ fontSize: "19px", color: "#444444", lineHeight: 1.7, fontFamily: "'Work Sans', sans-serif", maxWidth: "640px", margin: "0 auto 16px" }}>
-          You were not built for business as usual. You were built for an ECHO:
-          leadership that outlives the founder, vision that multiplies through culture,
-          impact that reverberates through generations.
-        </p>
-        <p style={{ fontSize: "17px", color: "#C9A55A", marginBottom: "40px", fontFamily: "'Work Sans', sans-serif", fontWeight: 600 }}>
-          Join thousands of Kingdom CEOs building with Kingdom Intelligence, without sacrificing what matters most.
+          Set aside three hours with Larry and Staci to bring your vision, your numbers, and the people you lead into the same conversation.
         </p>
         <button onClick={onOpen} className="cta-btn" style={{ background: "linear-gradient(135deg, #AA0000 0%, #CC0000 50%, #AA0000 100%)", color: "#FFFFFF", fontWeight: 800, padding: "18px 48px", borderRadius: "5px", fontSize: "18px", cursor: "pointer", textTransform: "uppercase", letterSpacing: "0.08em", boxShadow: "0 6px 24px rgba(204,0,0,0.45)", fontFamily: "'Work Sans', sans-serif", border: "none" }}>SAVE MY SEAT</button>
-          <div style={{ fontSize: "13px", color: "#888", fontStyle: "italic", marginTop: "10px" }}>$7,500 Value. Limited seats. Live online event.</div>
+          <p style={{ color: "#555", marginTop: "12px", fontSize: "14px" }}>Free to attend · Live on Zoom</p>
       </div>
     </section>
   );
@@ -625,11 +589,11 @@ function TopBanner({ onOpen }: { onOpen: () => void }) {
       onMouseLeave={e => (e.currentTarget.style.filter = "brightness(1)")}
     >
       <span className="top-banner-text" style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", color: "#FFFFFF", fontFamily: "'Work Sans', sans-serif", whiteSpace: "nowrap" }}>
-        Free 3-Day Live Event &nbsp;&middot;&nbsp; <EventTime /> &nbsp;&middot;&nbsp;
+        Free Live Workshop &nbsp;&middot;&nbsp; <EventTime /> &nbsp;&middot;&nbsp;
         <span style={{ color: "#FFE599", textDecoration: "underline" }}>Register Now &rarr;</span>
       </span>
       <span className="top-banner-mobile-text" style={{ display: "none", fontSize: "10px", fontWeight: 800, letterSpacing: "0.1em", lineHeight: 1, textTransform: "uppercase", color: "#FFFFFF", fontFamily: "'Work Sans', sans-serif", whiteSpace: "nowrap" }}>
-        Free Event &middot; <EventTime variant="shortDates" /> &middot; <span style={{ color: "#FFE599", textDecoration: "underline", textUnderlineOffset: "3px" }}>Register Now &rarr;</span>
+        Free Workshop &middot; <EventTime variant="shortDates" /> &middot; <span style={{ color: "#FFE599", textDecoration: "underline", textUnderlineOffset: "3px" }}>Register Now &rarr;</span>
       </span>
     </button>
   );
@@ -644,19 +608,45 @@ export default function Home() {
   };
   const close = () => setModalOpen(false);
 
+  useEffect(() => {
+    if (!modalOpen) return;
+    const previous = document.activeElement;
+    const overflow = document.body.style.overflow;
+    const panel = document.getElementById("workshop-registration");
+    const controls = panel?.querySelectorAll<HTMLElement>("button, input, a[href]");
+    document.body.style.overflow = "hidden";
+    controls?.[0]?.focus({ preventScroll: true });
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setModalOpen(false);
+      if (event.key !== "Tab" || !controls?.length) return;
+      const enabled = Array.from(controls).filter(control => !control.matches(":disabled"));
+      const first = enabled[0], last = enabled[enabled.length - 1];
+      if (document.activeElement === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first)?.focus();
+      }
+    };
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("keydown", handleKey);
+      document.body.style.overflow = overflow;
+      if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
+    };
+  }, [modalOpen]);
+
   return (
     <>
       {modalOpen && <RegisterModal onClose={close} />}
       <TopBanner onOpen={open} />
-      <main style={{ paddingTop: "43px" }}>
+      <main className={styles.page} style={{ paddingTop: "43px" }}>
         <Hero onOpen={open} />
         <div className="event-vsl-wrapper" style={{ display: "flex", flexDirection: "column" }}>
           <div className="vsl-order"><VSLSection onOpen={open} /></div>
-        <div className="event-order"><EventDetails /></div>
+          <div className="event-order"><EventDetails onOpen={open} /></div>
         </div>
         <Testimonials3 />
         <Invitation onOpen={open} />
-        <ECHOBlueprint onOpen={open} />
+        <LegacySection onOpen={open} />
         <NoteSection onOpen={open} />
         <MoreTestimonials />
         <FinalCTA onOpen={open} />
@@ -665,6 +655,3 @@ export default function Home() {
     </>
   );
 }
-
-
-

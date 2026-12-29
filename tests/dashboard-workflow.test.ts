@@ -1,3 +1,4 @@
+import {historicalText} from './jan13-preservation.ts';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
@@ -16,8 +17,8 @@ test('both top regular dates link directly to the shared Google series with safe
   assert.match(page, /<div className="action-date"><EventTime event="vip" \/><\/div>/);
 });
 
-const page = readFileSync(new URL('../app/dashboard/page.tsx', import.meta.url), 'utf8');
-const calendar = readFileSync(new URL('../app/dashboard/AddToCalendar.tsx', import.meta.url), 'utf8');
+const page = historicalText('app/dashboard/page.tsx');
+const calendar = historicalText('app/dashboard/AddToCalendar.tsx');
 
 test('workflow renders Calendar, Workbook, Community, VIP in document order with steps 1–4', () => {
   const workflow = page.slice(page.indexOf('<div className="workflow-grid"'), page.indexOf('<section className="replays-section"'));

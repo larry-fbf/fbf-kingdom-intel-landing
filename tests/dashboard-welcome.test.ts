@@ -26,6 +26,7 @@ async function submit(fail = false, brokenStorage = false) {
   const react = { ...require('react'), useEffect: () => {}, useRef: () => ({current:null}), useState: (initial: any) => [typeof initial === 'object' ? {email:'synthetic@example.invalid', firstName:'Test',lastName:'Only',phone:'',agreed:true} : initial, () => {}] };
   class RequestError extends Error {}
   const page = load('app/page.tsx', {
+    './home-workshop.module.css': {default:{}},
     react, 'next/navigation': {useRouter: () => ({push:(path: string) => paths.push(path)})}, 'next/image': {default: () => null},
     './lib/clarity-events': {trackClarityEvent:(event: string) => events.push(event)},
     './lib/funnel-events': {FUNNEL_EVENTS:{registrationSubmitAttempt:'attempt', registrationConfirmed:'confirmed',registrationFailed:'failed'}},
@@ -90,6 +91,7 @@ for (const [name, token, expected] of [
   test(`real public dashboard server gate: ${name} confirmation`, async () => {
     const Welcome = () => null; const Analytics = () => null;
     const page = load('app/dashboard/page.tsx', {
+      './dashboard.css': {},
       './BonusContent': {default:()=>null},
       '../components/EventTime': {default:()=>null},
       './AddToCalendar': {default:()=>null}, './calendar':{googleCalendarUrl:()=>''},

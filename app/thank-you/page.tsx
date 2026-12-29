@@ -16,26 +16,26 @@ import {
 } from "../lib/registration-confirmation";
 
 export const metadata: Metadata = {
-  title: "You Are Registered | The Ultimate Life & Business Reset",
+  title: "You Are Registered | Kingdom Intelligence Workshop",
   description:
-    "Your seat is confirmed for The Ultimate Life & Business Reset. Join the FBF community and check your email for next steps.",
+    "Your seat is confirmed for Kingdom Intelligence Workshop. Join the FBF community and check your email for next steps.",
 };
 
 const COMMUNITY_URL = "https://www.facebook.com/groups/fueledbyfirecommunity/";
-const WORKBOOK_URL = "/workbook";
+
 
 const shareSteps = [
   {
-    title: "Watch your email and texts.",
-    body: "You will receive reminder details and your Zoom link before the masterclass.",
+    title: "Check your email.",
+    body: "You will receive reminder details and your Zoom link before the workshop.",
   },
   {
     title: "Join the community.",
-    body: "The community is the home base for updates, conversation, and masterclass resources.",
+    body: "The community is the home base for updates, conversation, and workshop resources.",
   },
   {
     title: "Bring your real question.",
-    body: "Come ready with the business challenge you want feedback on during the masterclass.",
+    body: "Come ready with the business challenge you want feedback on during the workshop.",
   },
 ];
 
@@ -72,7 +72,7 @@ const sectionLabelStyle: CSSProperties = {
 const features = [
   {
     title: "Community updates",
-    body: "Stay close to announcements, reminders, and conversation around The Ultimate Life & Business Reset.",
+    body: "Stay close to announcements, reminders, and conversation around Kingdom Intelligence Workshop.",
   },
   {
     title: "Kingdom CEO connection",
@@ -80,7 +80,7 @@ const features = [
   },
   {
     title: "Next-step reminders",
-    body: "Watch your email and texts for the dashboard link, workbook access, VIP invitation, live Zoom link, and replay updates.",
+    body: "Look for a separate email from Zoom with your personal link.",
   },
 ];
 
@@ -183,7 +183,7 @@ export default async function ThankYou() {
           </div>
           <div className="thank-you-copy">
             <div className="thank-you-copy-inner">
-              <p style={{ ...sectionLabelStyle, marginBottom: "20px" }}>The Ultimate Life &amp; Business Reset</p>
+              <p style={{ ...sectionLabelStyle, marginBottom: "20px" }}>Kingdom Intelligence Workshop</p>
               <h1
                 style={{
                   fontSize: "clamp(38px, 6vw, 72px)",
@@ -227,13 +227,13 @@ export default async function ThankYou() {
               <p style={{ fontSize: "16px", color: "rgba(255,255,255,0.76)", lineHeight: 1.85, marginBottom: "40px" }}>
                 While you are here, join the <strong style={{ color: "#C9A55A" }}>Fueled By Fire
                 community</strong> so you can stay connected with other faith-driven leaders and keep
-                momentum going before the masterclass begins.
+                momentum going before the workshop begins.
               </p>
               <TrackedClarityLink href={COMMUNITY_URL} target="_blank" rel="noopener noreferrer" className="thank-you-gold-btn" style={goldButtonStyle} eventName={FUNNEL_EVENTS.thankYouCommunityClick} eventTags={{ placement: "hero" }}>
                 Join the FBF Community
               </TrackedClarityLink>
               <p style={{ fontSize: "13px", color: "rgba(255,255,255,0.38)", marginTop: "12px", fontStyle: "italic" }}>
-                Your dashboard, workbook, VIP invite, and live Zoom link will come by email and text.
+                Look for a separate email from Zoom with your personal link.
               </p>
             </div>
           </div>
@@ -282,47 +282,10 @@ export default async function ThankYou() {
         </div>
       </section>
 
-      <section className="workbook-section">
-        <div className="workbook-panel">
-          <div className="workbook-cover-wrap">
-            <Image
-              src="/images/kingdom-intelligence-workbook-cover.png"
-              alt="Kingdom Intelligence Masterclass workbook"
-              width={1125}
-              height={1609}
-              sizes="(max-width: 768px) 300px, 360px"
-              loading="lazy"
-              className="workbook-cover"
-            />
-          </div>
-          <div>
-            <p style={sectionLabelStyle}>Grab your workbook</p>
-            <h2
-              style={{
-                fontSize: "clamp(30px, 4.5vw, 50px)",
-                fontWeight: 900,
-                color: "#FFFFFF",
-                lineHeight: 1.1,
-                marginBottom: "24px",
-                fontFamily: "'Frank Ruhl Libre', Georgia, serif",
-              }}
-            >
-              Take Your Masterclass Experience Deeper.
-            </h2>
-            <p style={{ fontSize: "17px", color: "rgba(255,255,255,0.78)", lineHeight: 1.85, marginBottom: "18px" }}>
-              Enhance your experience with the exclusive Kingdom Intelligence Workbook. This
-              companion will guide you step by step through each lesson, helping you dive deeper
-              into the strategies and principles you learn each day.
-            </p>
-            <p style={{ fontSize: "17px", color: "rgba(255,255,255,0.78)", lineHeight: 1.85, marginBottom: "34px" }}>
-              Use it to reinforce your learning, set actionable goals, and track your progress
-              throughout the masterclass. Fill out the form and we will send your workbook.
-            </p>
-            <TrackedClarityLink href={WORKBOOK_URL} className="thank-you-gold-btn" style={goldButtonStyle} eventName={FUNNEL_EVENTS.thankYouWorkbookClick}>
-              Grab Your Workbook
-            </TrackedClarityLink>
-          </div>
-        </div>
+      <section className="workbook-section" style={{ textAlign:"center" }}>
+        <h2>Prepare for the workshop</h2>
+        <p style={{margin:"20px auto"}}>The January workbook is in preparation. Your Clarity Roadmap is available on the dashboard.</p>
+        <a href="/dashboard#bonus-heading" className="thank-you-gold-btn" style={goldButtonStyle}>Open the dashboard</a>
       </section>
 
       <ShareMasterclassSection steps={shareSteps} />

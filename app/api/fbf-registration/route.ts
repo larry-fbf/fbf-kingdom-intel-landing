@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { EVENT_STARTS } from '../../lib/event-time';
+import { EVENT_STARTS, EVENT_END } from '../../lib/event-time';
 import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { POST as register } from '../register/route';
 import { getRegistrationConfirmationSecret, REGISTRATION_CONFIRMATION_COOKIE, verifyRegistrationConfirmation } from '../../lib/registration-confirmation';
@@ -150,9 +150,9 @@ export async function GET(req: NextRequest) {
   if (req.nextUrl.searchParams.has('error')) return htmlResponse('<h1>Confirmation unavailable</h1><p>We could not confirm registration. Please check your email or contact support before submitting again. Do not submit again until your registration status is confirmed.</p>', 503);
   if (req.nextUrl.searchParams.get('complete') === '1') return complete(req);
   return NextResponse.json({
-    eventName: 'The Ultimate Life & Business Reset',
+    eventName: 'Kingdom Intelligence Workshop',
     start: EVENT_STARTS.regular[0],
-    end: EVENT_STARTS.regular[EVENT_STARTS.regular.length - 1],
+    end: EVENT_END,
     registrationUrl: ENDPOINT,
     dashboardUrl: `https://www.kingdomintel.com${DASHBOARD}`,
     // Kept byte-for-byte in sync by the homepage consent contract test.

@@ -5,7 +5,7 @@ import { trackClarityEvent } from "../lib/clarity-events";
 import { useEventTime } from "../components/EventTime";
 
 function shareText(schedule: string, zone: string) {
-  return `Hey, I thought of you for this. Larry and Staci Wallace are hosting The Ultimate Life & Business Reset, a free three-day live masterclass, ${schedule} (${zone}). Change your habits and you’ll change your world! It is for faith-driven entrepreneurs ready to build a profitable business without sacrificing their peace, family, or purpose. You can register here: https://www.kingdomintel.com/`;
+  return `Larry and Staci Wallace are hosting the Kingdom Intelligence Workshop, a free three-hour Zoom session on ${schedule} (${zone}). Clarify Your Vision. Multiply Your Profits. Build Your Legacy. Explore the Legacy Framework together. Workshop details: https://www.kingdomintel.com/`;
 }
 
 export default function ShareMasterclassButton() {
@@ -38,8 +38,8 @@ export default function ShareMasterclassButton() {
       <button
         className="share-trigger"
         type="button"
-        aria-label="Share the masterclass"
-        title="Share the masterclass"
+        aria-label="Share the workshop"
+        title="Share the workshop"
         onClick={() => {
           trackClarityEvent("kim_dashboard_share_open");
           setIsOpen(true);
@@ -77,7 +77,7 @@ export default function ShareMasterclassButton() {
           >
             <div className="share-panel-head">
               <div>
-                <p className="share-kicker">Share the masterclass</p>
+                <p className="share-kicker">Share the workshop</p>
                 <h2 id="share-panel-title">Send This to a Friend</h2>
               </div>
               <button
@@ -104,6 +104,7 @@ export default function ShareMasterclassButton() {
               </button>
             </div>
             <textarea
+              aria-label="Workshop invitation"
               id={shareTextId}
               ref={textareaRef}
               className="share-textarea"
@@ -117,10 +118,10 @@ export default function ShareMasterclassButton() {
               </button>
               <a
                 className="share-link"
-                href="https://www.kingdomintel.com/"
+                href="/"
                 onClick={() => trackClarityEvent("kim_dashboard_share_page_click")}
               >
-                Open Page
+                View workshop
               </a>
             </div>
           </section>
@@ -178,7 +179,7 @@ export default function ShareMasterclassButton() {
         }
 
         .share-panel {
-          width: min(100%, 560px);
+          width: min(100%, 560px); max-height: 92dvh; overflow: auto;
           border: 1px solid #d8d3c9;
           border-radius: 8px;
           background: #fff;
@@ -216,8 +217,8 @@ export default function ShareMasterclassButton() {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          width: 38px;
-          height: 38px;
+          width: 44px;
+          height: 44px;
           border: 1px solid #d8d3c9;
           border-radius: 999px;
           background: #f8f6f1;
@@ -229,7 +230,7 @@ export default function ShareMasterclassButton() {
         .share-textarea {
           display: block;
           width: 100%;
-          min-height: 170px;
+          min-height: min(268px, 38dvh);
           resize: vertical;
           border: 1px solid #d8d3c9;
           border-radius: 8px;
@@ -280,7 +281,7 @@ export default function ShareMasterclassButton() {
           .share-trigger {
             gap: 6px;
             min-width: 82px;
-            height: 42px;
+            height: 44px;
             padding: 0 10px;
           }
 

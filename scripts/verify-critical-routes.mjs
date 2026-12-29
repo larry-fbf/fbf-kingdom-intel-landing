@@ -1,3 +1,4 @@
+import './verify-production-copy.mjs';
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
@@ -62,7 +63,7 @@ if (missingMetadata.length > 0) {
 }
 
 const displaySource = readFileSync(join(process.cwd(), "app", "lib", "event-time.ts"), "utf8");
-for (const instant of ['2027-01-05T18:00:00Z', '2027-01-06T18:00:00Z', '2027-01-07T18:00:00Z', '2027-01-07T01:00:00Z', '2027-01-08T01:00:00Z']) {
+for (const instant of ['2027-01-13T18:00:00Z', '2027-01-13T21:00:00Z']) {
   if (!displaySource.includes(instant)) throw new Error(`Missing canonical event instant: ${instant}`);
 }
 const homeCandidates = ['.next/server/app/index.html', '.vercel/output/static/index.html'];
@@ -71,14 +72,15 @@ for (const root of ['.next', '.vercel/output']) {
     if (typeof file === 'string' && /(^|\/)index\.html$/.test(file)) homeCandidates.push(join(root,file));
   }
 }
-const homePath = homeCandidates.map(p => join(process.cwd(), p)).find(p => existsSync(p) && readFileSync(p,'utf8').includes('January 5–7, 2027'));
+const homePath = homeCandidates.map(p => join(process.cwd(), p)).find(p => existsSync(p) && readFileSync(p,'utf8').includes('January 13, 2027'));
 if (!homePath) throw new Error('Missing built homepage; candidate paths: '+JSON.stringify(homeCandidates));
 const homeHtml = readFileSync(homePath, 'utf8');
-for (const marker of ['January 5–7, 2027', '12:00 PM CST', 'data-time-zone="America/Chicago"']) {
+for (const marker of ['January 13, 2027', '12:00 PM–3:00 PM CST', 'Watch This First', 'Legacy Framework', 'data-time-zone="America/Chicago"']) {
   if (!homeHtml.includes(marker)) throw new Error(`Missing deterministic server fallback: ${marker}`);
 }
 
 const requiredRegistrationPageMarkers = [
+  'videoId="1177090365"', 'FUNNEL_EVENTS.homepageVideoPlay', '<VSLSection onOpen={open} />',
   '<EventTime variant="dates" />',
   '<EventTime />',
   "/api/register",
@@ -99,8 +101,8 @@ const requiredThankYouMarkers = [
   "1194072208",
   "KIM Final Registration Welcome",
   "A message from Staci",
-  "Share The Ultimate Life &amp; Business Reset with a friend.",
-  "Masterclass share link",
+  "Share the Kingdom Intelligence Workshop with a friend.",
+  "Workshop share link",
   "data-copy-share-link",
 ];
 
@@ -126,27 +128,14 @@ if (missingVipMarkers.length > 0) {
 }
 
 const requiredDashboardMarkers = [
-  "Event Dashboard",
-  '<EventTime />',
-  "VIP",
-  "action-date",
-  '<EventTime event="vip" />',
-  "ShareMasterclassButton",
-  "Join the Community",
-  "Priority dashboard workflow",
-  "<AddToCalendar />",
-  "Your seat is ready. Join us live for three days of Kingdom-centered strategy",
-  "Enter the Live Room",
-  "Say hello, meet the other business owners in the room",
+  'Workshop dashboard', '<EventTime/>', 'ShareMasterclassButton', '<AddToCalendar/>',
+  'verifyRegistrationConfirmation', '<RegistrationWelcome', '<BonusContent />',
+  'kim_dashboard_visit', 'support@fbfmastery.com', 'data-replay="workshop"', 'in preparation',
 ];
-
 const requiredDashboardShareMarkers = [
-  "Share the masterclass",
-  "Copy Blurb",
-  "https://www.kingdomintel.com/",
-  "Larry and Staci Wallace are hosting The Ultimate Life & Business Reset",
+  'Share the workshop', 'Copy Blurb', 'https://www.kingdomintel.com/',
+  'Larry and Staci Wallace are hosting the Kingdom Intelligence Workshop',
 ];
-
 const missingDashboardMarkers = requiredDashboardMarkers.filter((marker) => !dashboardPage.includes(marker));
 const missingDashboardShareMarkers = requiredDashboardShareMarkers.filter((marker) => !dashboardShareButton.includes(marker));
 

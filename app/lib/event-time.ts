@@ -1,11 +1,8 @@
 // Display-only instants. Provider configuration and calendar exports stay independent.
 export const CENTRAL_ZONE = 'America/Chicago';
-export const EVENT_STARTS = {
-  regular: ['2027-01-05T18:00:00Z', '2027-01-06T18:00:00Z', '2027-01-07T18:00:00Z'],
-  vip: ['2027-01-07T01:00:00Z', '2027-01-08T01:00:00Z'],
-} as const;
-export type EventKind = keyof typeof EVENT_STARTS;
-
+export const EVENT_END='2027-01-13T21:00:00Z';
+export const EVENT_STARTS={ regular:['2027-01-13T18:00:00Z'], vip:[] } as const;
+export type EventKind='regular'|'vip'; // legacy component prop, never schedule a second session
 export function resolveDeviceZone(readZone = (): string | undefined => Intl.DateTimeFormat().resolvedOptions().timeZone) {
   try {
     const zone = readZone();
@@ -19,18 +16,14 @@ export function resolveDeviceZone(readZone = (): string | undefined => Intl.Date
 
 export function formatEventTime(event: EventKind, requestedZone?: string) {
   const timeZone = resolveDeviceZone(() => requestedZone);
-  const starts = EVENT_STARTS[event].map(value => new Date(value));
-  const format = (date: Date, options: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat('en-US', { ...options, timeZone }).format(date);
-  const first = starts[0], last = starts[starts.length - 1];
-  const month = format(first, { month: 'long' });
-  const dates = `${month} ${format(first, { day: 'numeric' })}–${format(last, { day: 'numeric' })}, ${format(first, { year: 'numeric' })}`;
-  const time = format(first, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
-  const end = new Date(first.getTime() + 60 * 60 * 1000);
-  const nextDay = format(first, { day: 'numeric' }) !== format(end, { day: 'numeric' });
-  const range = event === 'vip' ? time : `${format(first, { hour: 'numeric', minute: '2-digit' })}–${format(end, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' })}${nextDay ? ' (next day)' : ''}`;
-  const fullDates = starts.map(date => format(date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })).join(' & ');
-  const accessible = starts.map(date => format(date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'long' })).join('; ');
-  const accessibleRange = event === 'vip' ? accessible : `${accessible}. Each session lasts one hour; ${range}.`;
-  return { dates, shortDates: dates.replace(month, format(first, { month: 'short' })).replace(/, \d{4}$/, ''), time, range, fullDates, accessible, accessibleRange, schedule: `${dates} · ${time}`, timeZone };
+  const first=new Date(EVENT_STARTS.regular[0]), end=new Date(EVENT_END);
+  const fmt=(date:Date, options:Intl.DateTimeFormatOptions)=>new Intl.DateTimeFormat('en-US',{...options,timeZone}).format(date);
+  const dates=fmt(first,{dateStyle:'long'}), fullDates=fmt(first,{dateStyle:'full'});
+  const shortDates=fmt(first,{month:'short',day:'numeric'});
+  const clock={hour:'numeric',minute:'2-digit'} as const;
+  const time=fmt(first,{...clock,timeZoneName:'short'});
+  const range=`${fmt(first,clock)}–${fmt(end,{...clock,timeZoneName:'short'})}${dates!==fmt(end,{dateStyle:'long'})?' (next day)':''}`;
+  const accessible=`${fullDates}, ${range}. One three-hour session.`;
+  const display={dates,shortDates,fullDates,time,range,accessible,accessibleRange:accessible,schedule:`${dates} · ${range}`,timeZone};
+  return event==='regular'?display:{...display,...Object.fromEntries(Object.keys(display).filter(k=>k!=='timeZone').map(k=>[k,'Not scheduled']))};
 }
