@@ -311,11 +311,11 @@ function VSLSection({ onOpen }: { onOpen: () => void }) {
           See Why Thousands of Kingdom CEOs<br />Are Going ALL IN
         </h2>
         <TrackedVimeoVideo
-          videoId="1177090365"
-          title="Kingdom Intelligence Masterclass"
+          videoId="1258825396"
+          title="Kingdom Intelligence Workshop"
           eventName={FUNNEL_EVENTS.homepageVideoPlay}
-          posterSrc="https://i.vimeocdn.com/video/2138769308-ea7c753f24b968d413cda3b9fb06425c5b6d71ee8ccb063eced01d90ea76fe92-d_1280x720?region=us"
-          posterAlt="Staci Wallace in the Kingdom Intelligence Masterclass welcome video"
+          posterSrc="https://i.vimeocdn.com/video/2243163785-d747ddfde937557b85e6ae83166b4ce00d29098466f347a5b1929db46ab9ec34-d_1280x720?region=us"
+          posterAlt="Staci Wallace in the Kingdom Intelligence Workshop welcome video"
           style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", overflow: "hidden", borderRadius: "12px", boxShadow: "0 20px 60px rgba(0,0,0,0.6)", border: "1px solid rgba(201,165,90,0.2)", background: "#111" }}
         />
         <div style={{ marginTop: "40px" }}>

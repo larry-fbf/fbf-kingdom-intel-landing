@@ -76,12 +76,12 @@ for (const root of ['.next', '.vercel/output']) {
 const homePath = homeCandidates.map(p => join(process.cwd(), p)).find(p => existsSync(p) && readFileSync(p,'utf8').includes('January 13, 2027'));
 if (!homePath) throw new Error('Missing built homepage; candidate paths: '+JSON.stringify(homeCandidates));
 const homeHtml = readFileSync(homePath, 'utf8');
-for (const marker of ['January 13, 2027', '12:00 PM–3:00 PM CST', 'Watch This First', 'Legacy Framework', 'data-time-zone="America/Chicago"']) {
+for (const marker of ['January 13, 2027', '12:00 PM–3:00 PM CST', 'Watch This First', 'Play Kingdom Intelligence Workshop', '2243163785-d747ddfde937557b85e6ae83166b4ce00d29098466f347a5b1929db46ab9ec34-d', 'Legacy Framework', 'data-time-zone="America/Chicago"']) {
   if (!homeHtml.includes(marker)) throw new Error(`Missing deterministic server fallback: ${marker}`);
 }
 
 const requiredRegistrationPageMarkers = [
-  'videoId="1177090365"', 'FUNNEL_EVENTS.homepageVideoPlay', '<VSLSection onOpen={open} />',
+  'videoId="1258825396"', 'FUNNEL_EVENTS.homepageVideoPlay', '<VSLSection onOpen={open} />',
   '<EventTime variant="dates" />',
   '<EventTime />',
   "/api/register",
