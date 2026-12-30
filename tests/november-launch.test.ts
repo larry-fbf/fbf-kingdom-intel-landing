@@ -22,7 +22,7 @@ test('VIP browser return is informational only, never a second fulfillment write
  assert.match(read('app/vip/VIPUpsellPage.tsx'),/https:\/\/buy.stripe.com\/8x2dRabIR7JA3qQ88t5kk0i/);
 });
 
-test('workbook advertises preparation, not unimplemented email delivery', () => {
+test('workbook links to the intake without promising email delivery', () => {
  assert.doesNotMatch(read('app/dashboard/page.tsx'),/get your workbook sent to you/);
- assert.match(read('app/dashboard/page.tsx'),/January workbook is in preparation/);
+ assert.ok(read('app/dashboard/page.tsx').includes('Complete the form and download your workbook.'));
 });

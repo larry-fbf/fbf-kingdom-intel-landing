@@ -27,15 +27,48 @@ test('actual registration, analytics, January identity, welcome section intact',
  for(const f of ['app/lib/registration-confirmation.ts','app/dashboard/RegistrationWelcome.tsx','app/components/TrackedVimeoVideo.tsx','app/lib/launch-config.ts'])assert.equal(read(f).replaceAll('\r\n','\n'),original(f));
  assert.match(read('app/layout.tsx'),/Kingdom Intelligence Workshop/);
 });
-test('public dashboard with signed welcome, single replay and pending workbook',()=>{
- const page=read('app/dashboard/page.tsx');assert.equal(page.match(/data-replay/g)?.length,1);
- for(const marker of ['verifyRegistrationConfirmation','<RegistrationWelcome','<BonusContent />','support@fbfmastery.com','in preparation','kim_dashboard_visit'])assert.ok(page.includes(marker),marker);
- for(const file of ['app/page.tsx','app/dashboard/page.tsx','app/thank-you/page.tsx','app/layout.tsx','app/dashboard/ShareMasterclassButton.tsx'])assert.doesNotMatch(read(file),/LocalReview|local preview|JAN13_LOCAL_REVIEW|Ultimate Life|three-day|zoom\.us|\bVIP\b|noindex|index: ?false/i);
+test('current dashboard uses the approved event template with three steps and one replay',()=>{
+ const page=read('app/dashboard/page.tsx');
+ const elements=['className="dashboard-top"','className="dashboard-title">Event Dashboard',
+  'className="schedule-row"','<ShareMasterclassButton','<RegistrationWelcome','className="hero-grid"',
+  'className="hero-image-card"','className="join-strip"','Join the Room','className="workflow-grid"',
+  '<AddToCalendar','className="action-card workbook-card"','className="action-card community-card"',
+  'className="replays-section"','data-replay="workshop"','<BonusContent','className="footer"'];
+ let position=-1;
+ for(const key of elements){const next=page.indexOf(key);assert.ok(next>position,`Missing or out of order: ${key}`);position=next;}
+ for(const selector of ['.dashboard-title','.hero-image','.join-strip','.action-card','.replay-card']){
+  const rule=(s:string)=>s.replaceAll('\r\n','\n').split(`\n        ${selector} {`)[1]?.split('}')[0];
+  assert.ok(rule(page),selector);assert.equal(rule(page),rule(original('app/dashboard/page.tsx')),selector);
+ }
+ assert.match(page,/textAlign: "center" }}>Kingdom Intelligence Workshop/);
+ assert.match(page,/kingdom-intel-workshop-dashboard\.jpg/);
+ assert.ok(readFileSync('public/images/kingdom-intel-workshop-dashboard.jpg').length>10000);
+ assert.doesNotMatch(page,/day [123]|in preparation|contact support|mailto:|Replay Coming Soon|Enter the Live Room/i);
 });
-test('only retired offer entry pages move to the dashboard, never receipts or APIs',async()=>{
+test('dashboard action cards keep the original Zoom registration, workbook and community links',()=>{
+ const page=read('app/dashboard/page.tsx').replaceAll('\r\n','\n');
+ const before=original('app/dashboard/page.tsx');
+ for(const [key,css,event] of [['ZOOM_URL','join-button','zoom'],['WORKBOOK_URL','action-card workbook-card','workbook'],['COMMUNITY_URL','action-card community-card','facebook']]){
+  const line=before.split('\n').find(x=>x.startsWith(`const ${key} = `));
+  assert.ok(line && page.split('\n').includes(line),key);
+  const card=page.split(`className="${css}"`)[1]?.split('</TrackedClarityLink>')[0];
+  assert.ok(card?.includes(`href={${key}}`) && card.includes(`eventName="kim_dashboard_${event}_click"`),css);
+ }
+ assert.ok(page.includes('Register on Zoom') && page.includes('Join the Community'));
+ for(const file of ['app/workbook/page.tsx','app/api/workbook/route.ts','app/workbook-thank-you/page.tsx'])assert.equal(read(file).replaceAll('\r\n','\n'),original(file),file);
+});
+test('public dashboard with signed welcome, single replay and workbook access',()=>{
+ const page=read('app/dashboard/page.tsx');assert.equal(page.match(/data-replay/g)?.length,1);
+ for(const marker of ['verifyRegistrationConfirmation','<RegistrationWelcome','<BonusContent />','href={WORKBOOK_URL}','href={ZOOM_URL}','kim_dashboard_visit'])assert.ok(page.includes(marker),marker);
+ const approved=original('app/dashboard/page.tsx').split('\n').find(l=>l.startsWith('const ZOOM_URL = '))!;
+ for(const file of ['app/page.tsx','app/dashboard/page.tsx','app/thank-you/page.tsx','app/layout.tsx','app/dashboard/ShareMasterclassButton.tsx']){
+  const source=read(file);
+  assert.doesNotMatch(file==='app/dashboard/page.tsx'?source.replace(approved,''):source,/LocalReview|local preview|JAN13_LOCAL_REVIEW|Ultimate Life|three-day|zoom\.us|\bVIP\b|noindex|index: ?false/i);
+ }
+});
+test('only VIP redirects to the dashboard; both workbook pages stay accessible',async()=>{
  const config=(await import('../next.config.ts')).default;
- const redirects=await config.redirects!();
- assert.deepEqual(redirects,['/vip','/workbook','/workbook-thank-you'].map(source=>({source,destination:'/dashboard',permanent:false})));
+ assert.deepEqual(await config.redirects!(),[{source:'/vip',destination:'/dashboard',permanent:false}]);
 });
 import {jan13Pins} from './jan13-preservation.ts';
 import {createHash} from 'node:crypto';
