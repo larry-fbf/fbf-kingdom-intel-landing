@@ -22,7 +22,12 @@ const original=(path:string)=>execFileSync('git',['show','d90fc101cfd904d20cd9b6
 test('actual registration, analytics, January identity, welcome section intact',()=>{
  const home=read('app/page.tsx').replaceAll('\r\n','\n');
  const vsl=(s:string)=>s.slice(s.indexOf('function VSLSection'),s.indexOf('\n}',s.indexOf('function VSLSection'))+2);
- assert.equal(vsl(home),vsl(original('app/page.tsx')));assert.match(home,/LegacySection/);assert.match(home,/<Hero [^]*vsl-order[^]*<VSLSection[^]*event-order[^]*<EventDetails[^]*<Testimonials3/);
+ const invitation=vsl(original('app/page.tsx'))
+  .replace('videoId="1177090365"','videoId="1258825396"')
+  .replaceAll('Kingdom Intelligence Masterclass','Kingdom Intelligence Workshop')
+  .replace('https://i.vimeocdn.com/video/2138769308-ea7c753f24b968d413cda3b9fb06425c5b6d71ee8ccb063eced01d90ea76fe92-d_1280x720?region=us','https://i.vimeocdn.com/video/2243163785-d747ddfde937557b85e6ae83166b4ce00d29098466f347a5b1929db46ab9ec34-d_1280x720?region=us');
+ assert.equal(vsl(home),invitation);
+ assert.match(home,/LegacySection/);assert.match(home,/<Hero [^]*vsl-order[^]*<VSLSection[^]*event-order[^]*<EventDetails[^]*<Testimonials3/);
  for(const block of ['const handleSubmit','function CTAButton']){const pick=(s:string)=>s.slice(s.indexOf(block),s.indexOf('\n  return (',s.indexOf(block)));assert.equal(pick(home),pick(original('app/page.tsx')))}
  for(const f of ['app/lib/registration-confirmation.ts','app/dashboard/RegistrationWelcome.tsx','app/components/TrackedVimeoVideo.tsx','app/lib/launch-config.ts'])assert.equal(read(f).replaceAll('\r\n','\n'),original(f));
  assert.match(read('app/layout.tsx'),/Kingdom Intelligence Workshop/);

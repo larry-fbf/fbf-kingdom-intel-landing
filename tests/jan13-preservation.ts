@@ -12,10 +12,10 @@ export const jan13Pins:Record<string,string> = {
   "app/dashboard/page.tsx": "83f680a4d583c496a1a121ddefe1642560c078742ffef602428aed17f2ca324c",
   "app/layout.tsx": "7e03f784a4d1d39151f320f48a92964431039ed0eeb242b72082fcd1d71e73e6",
   "app/lib/event-time.ts": "ef7363c804299956705196da0e01bea835e223723983b54329e1f7284c1527b6",
-  "app/page.tsx": "62e1618092bdc01abf23f699fa7782cc9d65eb9a31fe1c12c83f13a3641dffc9",
+  "app/page.tsx": "44aa2545e7b819bb8eaae223661744814fbe60224e50f4ed962c3c7c20d14727",
   "app/thank-you/page.tsx": "865960cdea8e8a6bb214db243a25967ded091c6e2d5e73ed4273bac20b04d15f",
   "next.config.ts": "29dfb840d0cdd54e139a9c1e81741f5cd0ee9c3b92f1def7c687e29684365ef3",
-  "scripts/verify-critical-routes.mjs": "65442fc9543a0c00f8adbd9204c81fdfa179682d230d8dd8e929c4d7584be9ed",
+  "scripts/verify-critical-routes.mjs": "264dc01de0af996f6508523d89c950e97e2509afbce8c408e8c56818c44c3047",
   "scripts/verify-production-copy.mjs": "3fbda9e96b99412268017cc132109a4160db61784dc25ef14fac61084c127c05",
   "app/dashboard/dashboard.css": "fe20bf71623afc99b09a7f82c9f40cc6365e95dfacd7906bc8f0e1c482a04126",
   "app/home-workshop.module.css": "8761c75da9ffb1395a6d3cf9ccf4c7c4e634a33434582f3c057ae680edcd7367"
@@ -47,7 +47,7 @@ const testPins:Record<string,string> = {
   "tests/vip-thank-you.test.ts": "becf02ccdf949cacef51e6d908b8164cf97a7718751e6ba3ad7c536b677f2e7c",
   "tests/workshop-sms-preservation.ts": "f50f90654d7718ae1ef938a901ff396706b3e01dd0c30a5d6e12663237ff5561",
   "tests/workshop-zoom.test.ts": "d84da6f333c9bd5989f600f508727b222fda1926033b4de78fae83672dc08f35",
-  "tests/jan13-release.test.ts": "8c8c0395d92ac5f191ae94c2212fce1f2c1bbb3ddfec3509c0b095d6f4ad98ea"
+  "tests/jan13-release.test.ts": "95c9e21d15482d584622093c6369c0c26a05df4c1806d1e354f159bbcc376f1d"
 };
 export function verifiedJanuaryChanges(){
  const pins={...jan13Pins,...testPins};
