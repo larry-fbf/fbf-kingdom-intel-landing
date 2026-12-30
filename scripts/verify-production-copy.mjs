@@ -37,6 +37,10 @@ let failed = false;
 
 for (const check of checks) {
   const source = readFileSync(check.file, "utf8");
+  // Only the exact approved, public webinar registration URL may appear on the dashboard.
+  const checkedSource = check.file === 'app/dashboard/page.tsx'
+    ? source.replace('const ZOOM_URL = "https://us02web.zoom.us/webinar/register/WN_ZwyUtBhmTzeerZ1Wy9LLPw";', '')
+    : source;
 
   for (const text of check.mustInclude) {
     if (!source.includes(text)) {
@@ -46,7 +50,7 @@ for (const check of checks) {
   }
 
   for (const pattern of check.mustNotMatch) {
-    if (pattern.test(source)) {
+    if (pattern.test(checkedSource)) {
       failed = true;
       console.error(`[copy guard] ${check.file} contains forbidden copy matching: ${pattern}`);
     }

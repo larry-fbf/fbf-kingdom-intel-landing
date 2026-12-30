@@ -18,6 +18,7 @@ const criticalRoutes = [
   "/dashboard",
   "/dashboard/calendar.ics",
   "/workbook",
+  "/api/workbook",
   "/workbook-thank-you",
 ];
 
@@ -127,10 +128,18 @@ if (missingVipMarkers.length > 0) {
   process.exit(1);
 }
 
+const dashboardArt = join(process.cwd(), "public", "images", "kingdom-intel-workshop-dashboard.jpg");
+if (!existsSync(dashboardArt)) throw new Error("Missing workshop dashboard artwork");
 const requiredDashboardMarkers = [
-  'Workshop dashboard', '<EventTime/>', 'ShareMasterclassButton', '<AddToCalendar/>',
+  'Kingdom Intelligence Workshop', '<EventTime />', 'ShareMasterclassButton', '<AddToCalendar/>',
+  'className="dashboard-title">Event Dashboard', 'className="hero-grid"', 'className="join-strip"',
+  'className="workflow-grid"', 'className="action-card workbook-card"', 'className="action-card community-card"',
+  'className="replays-section"', 'kingdom-intel-workshop-dashboard.jpg',
   'verifyRegistrationConfirmation', '<RegistrationWelcome', '<BonusContent />',
-  'kim_dashboard_visit', 'support@fbfmastery.com', 'data-replay="workshop"', 'in preparation',
+  'kim_dashboard_visit', 'data-replay="workshop"', 'Join the Community', 'Register on Zoom',
+  'const WORKBOOK_URL = "/workbook";', 'href={WORKBOOK_URL}', 'href={ZOOM_URL}', 'href={COMMUNITY_URL}',
+  'const COMMUNITY_URL = "https://www.facebook.com/groups/fueledbyfirecommunity/";',
+  'const ZOOM_URL = "https://us02web.zoom.us/webinar/register/WN_ZwyUtBhmTzeerZ1Wy9LLPw";',
 ];
 const requiredDashboardShareMarkers = [
   'Share the workshop', 'Copy Blurb', 'https://www.kingdomintel.com/',
@@ -145,6 +154,12 @@ if (missingDashboardMarkers.length > 0 || missingDashboardShareMarkers.length > 
   process.exit(1);
 }
 
+const workbookSource = readFileSync(join(process.cwd(), 'app', 'workbook', 'page.tsx'), 'utf8');
+if (!workbookSource.includes('fetch("/api/workbook"') || !workbookSource.includes('router.push("/workbook-thank-you")') ||
+    !workbookThankYouPage.includes('https://drive.google.com/file/d/1Nqlt9m0fjuKTX5t6KrYdqcuWLld1Tqox/view') ||
+    !workbookThankYouPage.includes('href={WORKBOOK_URL}')) {
+  throw new Error('Workbook intake or original download is missing');
+}
 const requiredWorkbookThankYouMarkers = [
   'const DASHBOARD_URL = "/dashboard"',
   "Open the event dashboard",

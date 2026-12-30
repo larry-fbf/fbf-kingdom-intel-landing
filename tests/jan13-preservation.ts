@@ -9,14 +9,14 @@ export const jan13Pins:Record<string,string> = {
   "app/dashboard/AddToCalendar.tsx": "9dc0380a54ff2a2d73bf07cccf6080c29a25273b977896a50bb7a989cdb20fed",
   "app/dashboard/ShareMasterclassButton.tsx": "2955f181285e58750d51d0acb9e0e6931297cbab8f57cbbbedf5a266b20bc585",
   "app/dashboard/calendar.ts": "96ed6e7df50d649f5ab4c5c5b958d91583a411cac9c27cfd757a9ea259771ef7",
-  "app/dashboard/page.tsx": "1b1af49956d6cd6fd8486b52977716452541ca16b808132c7414455c21ccf559",
+  "app/dashboard/page.tsx": "83f680a4d583c496a1a121ddefe1642560c078742ffef602428aed17f2ca324c",
   "app/layout.tsx": "7e03f784a4d1d39151f320f48a92964431039ed0eeb242b72082fcd1d71e73e6",
   "app/lib/event-time.ts": "ef7363c804299956705196da0e01bea835e223723983b54329e1f7284c1527b6",
   "app/page.tsx": "62e1618092bdc01abf23f699fa7782cc9d65eb9a31fe1c12c83f13a3641dffc9",
   "app/thank-you/page.tsx": "865960cdea8e8a6bb214db243a25967ded091c6e2d5e73ed4273bac20b04d15f",
-  "next.config.ts": "de6b1e598e63b3c0b664795a04bd1bb00b276df30224221d9a5682a915f11383",
-  "scripts/verify-critical-routes.mjs": "dcfa48860ffa0664f76a398555a30345c044b0c4f98e0a5fad1e940a33d845b8",
-  "scripts/verify-production-copy.mjs": "8fb899524f0de2eca4514a7354272a5eec9dc347ec6f4132d63a5444bfa5f842",
+  "next.config.ts": "29dfb840d0cdd54e139a9c1e81741f5cd0ee9c3b92f1def7c687e29684365ef3",
+  "scripts/verify-critical-routes.mjs": "65442fc9543a0c00f8adbd9204c81fdfa179682d230d8dd8e929c4d7584be9ed",
+  "scripts/verify-production-copy.mjs": "3fbda9e96b99412268017cc132109a4160db61784dc25ef14fac61084c127c05",
   "app/dashboard/dashboard.css": "fe20bf71623afc99b09a7f82c9f40cc6365e95dfacd7906bc8f0e1c482a04126",
   "app/home-workshop.module.css": "8761c75da9ffb1395a6d3cf9ccf4c7c4e634a33434582f3c057ae680edcd7367"
 };
@@ -33,6 +33,7 @@ export function beforeJan13(path:string,bytes:Buffer):Buffer {
 }
 export const historicalText=(path:string)=>beforeJan13(path,readFileSync(path)).toString('utf8');
 const testPins:Record<string,string> = {
+  "public/images/kingdom-intel-workshop-dashboard.jpg": "62b4e2a30575fab89fc9ce6b9f72621ac34ccda05c47c11ca38731c6cea711bb",
   "tests/dashboard-calendar.test.ts": "cdd17ca3e4adc5314dcc9d74528a698d5ce8ba0f697fda34eaff24e6c0a438f8",
   "tests/dashboard-welcome.test.ts": "6618433d32bdcb823dbe0ec3a9f7a1d3b2b1b9469d7c582ab1470c4fad4138dc",
   "tests/dashboard-workflow.test.ts": "bdaa8935d62b248e3567a3e7ed2e85de4ad0a5d8b5acad60b3fd24ce527c2add",
@@ -42,11 +43,11 @@ const testPins:Record<string,string> = {
   "tests/masterclass-artwork.test.ts": "d03b51a4badcba46262a4e80ec657bd02e2715caef55231772403d9558d6485a",
   "tests/masterclass-reset.test.ts": "f77e1c27138deb6a52bed13472e24b7839a1ba925370bc46b36c6251c74c6fe3",
   "tests/mobile-hero-gap.test.ts": "ca9da0b5352e453b17428e01dd1229bc89462e930513466c58868d6cb48f14f5",
-  "tests/november-launch.test.ts": "fe7fbb74bfb0f8a9ccd943f4606521127fbb90311660028c58df4ceda0b8b631",
+  "tests/november-launch.test.ts": "890ebf4e04493c74188cb175675c35ea72a39ab8ae52401b3b05b09c477aa738",
   "tests/vip-thank-you.test.ts": "becf02ccdf949cacef51e6d908b8164cf97a7718751e6ba3ad7c536b677f2e7c",
   "tests/workshop-sms-preservation.ts": "f50f90654d7718ae1ef938a901ff396706b3e01dd0c30a5d6e12663237ff5561",
   "tests/workshop-zoom.test.ts": "d84da6f333c9bd5989f600f508727b222fda1926033b4de78fae83672dc08f35",
-  "tests/jan13-release.test.ts": "97a1c376b06bcfe88cb915b9af9cd031daf295b34f604370604943cafafe9847"
+  "tests/jan13-release.test.ts": "8c8c0395d92ac5f191ae94c2212fce1f2c1bbb3ddfec3509c0b095d6f4ad98ea"
 };
 export function verifiedJanuaryChanges(){
  const pins={...jan13Pins,...testPins};
