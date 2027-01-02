@@ -251,9 +251,8 @@ function Hero({ onOpen }: { onOpen: () => void }) {
           <div className={styles.heading}>
             <p className={styles.eyebrow}>Kingdom Intelligence Workshop</p>
             <h1 className={styles.title}>
-              <span>Clarify Your Vision.</span>{" "}
-              <span>Multiply Your Profits.</span>{" "}
-              <span>Build Your Legacy.</span>
+              <span>Clarify and Multiply</span>{" "}
+              <span>Your Business in 2027</span>
             </h1>
           </div>
           <p className={styles.intro}>
