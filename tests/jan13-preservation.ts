@@ -12,7 +12,7 @@ export const jan13Pins:Record<string,string> = {
   "app/dashboard/page.tsx": "83f680a4d583c496a1a121ddefe1642560c078742ffef602428aed17f2ca324c",
   "app/layout.tsx": "7e03f784a4d1d39151f320f48a92964431039ed0eeb242b72082fcd1d71e73e6",
   "app/lib/event-time.ts": "ef7363c804299956705196da0e01bea835e223723983b54329e1f7284c1527b6",
-  "app/page.tsx": "44aa2545e7b819bb8eaae223661744814fbe60224e50f4ed962c3c7c20d14727",
+  "app/page.tsx": "4b412cc7b1f085c0575108ede7c060088d6d069d99f5d7ab7881fd4c2ed0fbf6",
   "app/thank-you/page.tsx": "865960cdea8e8a6bb214db243a25967ded091c6e2d5e73ed4273bac20b04d15f",
   "next.config.ts": "29dfb840d0cdd54e139a9c1e81741f5cd0ee9c3b92f1def7c687e29684365ef3",
   "scripts/verify-critical-routes.mjs": "264dc01de0af996f6508523d89c950e97e2509afbce8c408e8c56818c44c3047",
